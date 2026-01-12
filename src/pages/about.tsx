@@ -87,7 +87,7 @@ export default function About() {
         <div className="absolute top-1/2 right-1/4 w-4 h-4 text-pink-400 animate-bounceIcon text-2xl" style={{animationDelay: '1s'}}>♫</div>
         <div className="absolute bottom-1/3 left-1/4 w-4 h-4 text-yellow-400 animate-swing text-xl" style={{animationDelay: '2s'}}>♪</div>
         
-        <div className="relative z-10 text-center px-4 max-w-6xl mx-auto">
+        <div className="relative z-10 text-center font-oswald px-4 max-w-6xl mx-auto">
           <motion.h1 
             className="text-4xl md:text-6xl font-bold text-gray-900 mb-6"
             initial={{ opacity: 0, y: 50 }}
@@ -144,7 +144,7 @@ export default function About() {
       </section>
 
       {/* Stats Section - Moved Up and Smaller Cards */}
-      <section className="relative -mt-16 py-8 bg-white">
+      <section className="relative -mt-16 py-8 bg-white font-oswald">
         <div className="max-w-5xl mx-auto px-4">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
             <motion.div 
@@ -203,22 +203,25 @@ export default function About() {
       </section>
 
       {/* Story Section - Reduced Gap */}
-      <section className="py-16 bg-gradient-to-br from-gray-50 to-white">
+      <section className="py-16 bg-gradient-to-br from-gray-50 to-white font-oswald">
         <div className="max-w-7xl mx-auto px-4">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
             <div className="relative">
-              <div className="relative rounded-3xl overflow-hidden shadow-2xl">
-                <Image 
-                  src="https://images.unsplash.com/photo-1513829596324-4bb2800c5efb?auto=format&fit=crop&w=1000&q=80" 
-                  alt="Music Learning Experience" 
-                  width={600}
-                  height={400}
-                  className="w-full h-auto"
-                />
+              <div className="relative rounded-3xl overflow-hidden shadow-2xl aspect-[3/2]">
+                <video
+                  className="absolute inset-0 w-full h-full object-cover"
+                  autoPlay
+                  muted
+                  loop
+                  playsInline
+                  preload="auto"
+                >
+                  <source src="/images/acheivement/vedio.mp4" type="video/mp4" />
+                </video>
                 <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent"></div>
               </div>
               {/* Floating elements */}
-              <div className="absolute -top-6 -right-6 bg-white p-4 rounded-2xl shadow-xl">
+              {/* <div className="absolute -top-6 -right-6 bg-white p-4 rounded-2xl shadow-xl">
                 <div className="flex items-center gap-3">
                   <div className="w-12 h-12 bg-green-100 rounded-full flex items-center justify-center">
                     <FaMusic className="w-6 h-6 text-green-600" />
@@ -228,7 +231,7 @@ export default function About() {
                     <div className="text-sm text-gray-600">Rating</div>
                   </div>
                 </div>
-              </div>
+              </div> */}
             </div>
 
             <div className="space-y-4">
@@ -236,7 +239,7 @@ export default function About() {
                 Our <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-purple-600">Story</span>
               </h2>
               <p className="text-lg text-gray-600 leading-relaxed">
-                MusicKatta was born from a simple belief: everyone deserves the joy of making music. 
+                Muziik Katta was born from a simple belief: everyone deserves the joy of making music. 
                 We're revolutionizing music education by combining cutting-edge technology with 
                 time-tested teaching methods.
               </p>
@@ -271,11 +274,11 @@ export default function About() {
       </section>
 
       {/* Features Section */}
-      <section className="py-16 bg-white">
+      <section className="py-16 bg-white font-oswald">
         <div className="max-w-7xl mx-auto px-4">
           <div className="text-center mb-12">
             <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
-              Why <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-purple-600">MusicKatta</span>?
+              Why <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-purple-600">Muziik Katta</span>?
             </h2>
             <p className="text-lg text-gray-600 max-w-2xl mx-auto">
               We've reimagined music education for the digital age with features designed 
@@ -301,7 +304,7 @@ export default function About() {
       </section>
 
       {/* Final CTA with music1.jpg Background */}
-      <section className="relative py-20 overflow-hidden">
+      <section className="relative py-20 overflow-hidden font-oswald">
         <div className="absolute inset-0">
           <Image 
             src="/images/music1.jpg" 
@@ -318,7 +321,7 @@ export default function About() {
             Ready to Create <span className="text-yellow-300">Beautiful Music</span>?
           </h2>
           <p className="text-lg text-gray-200 mb-8 max-w-2xl mx-auto leading-relaxed">
-            Join thousands of students who have discovered their musical potential with MusicKatta. 
+            Join thousands of students who have discovered their musical potential with Muziik Katta. 
             Your journey to musical mastery starts here.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">

@@ -109,7 +109,7 @@ export default function Navbar() {
               <div className="relative h-12  w-32 rounded-lg overflow-hidden p-8 hover:animate-musicPulse transition-all duration-300">
                 <Image 
                   src="/images/music1.jpg" 
-                  alt="MusicKatta Logo"
+                  alt="Muziik Katta Logo"
                   fill
                   className="osbject-cover"
                   priority

@@ -5,7 +5,7 @@ import Image from 'next/image'
 
 export default function Contact() {
   const whatsappNumber = '1234567890'
-  const message = encodeURIComponent('Hi! I would like to know more about MusicKatta courses.')
+  const message = encodeURIComponent('Hi! I would like to know more about Muziik Katta courses.')
   const waLink = `https://wa.me/${whatsappNumber}?text=${message}`
 
   const floatingIcons = [
@@ -227,9 +227,9 @@ export default function Contact() {
                     icon: FaEnvelope,
                     title: "Email Us",
                     description: "Detailed inquiries",
-                    detail: "hello@musickatta.com",
+                    detail: "hello@Muziik Katta.com",
                     color: "from-blue-500 to-cyan-600",
-                    link: "mailto:hello@musickatta.com"
+                    link: "mailto:hello@Muziik Katta.com"
                   },
                   {
                     icon: FaPhone,

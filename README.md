@@ -1,4 +1,4 @@
-# MusicKatta
+# Muziik Katta
 
 A modern, music-themed Next.js (Pages Router, TypeScript) site styled with TailwindCSS.
 

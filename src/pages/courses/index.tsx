@@ -80,7 +80,7 @@ export default function CoursesPage() {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-gradient-to-br from-gray-100 via-purple-50 to-gray-100 py-16 px-4 flex items-center justify-center">
+      <div className="min-h-screen bg-gradient-to-br from-gray-100 via-purple-50 to-gray-100 py-16 px-4 flex items-center justify-center font-oswald">
         <div className="text-center">
           <div className="animate-spin rounded-full h-16 w-16 border-t-4 border-purple-500 mx-auto mb-4"></div>
           <p className="text-xl text-gray-600">Loading courses...</p>
@@ -91,7 +91,7 @@ export default function CoursesPage() {
 
   if (error) {
     return (
-      <div className="min-h-screen bg-gradient-to-br from-gray-100 via-purple-50 to-gray-100 py-16 px-4 flex items-center justify-center">
+      <div className="min-h-screen bg-gradient-to-br from-gray-100 via-purple-50 to-gray-100 py-16 px-4 flex items-center justify-center font-oswald">
         <div className="text-center bg-white p-8 rounded-2xl shadow-lg max-w-md">
           <div className="text-5xl mb-4">⚠️</div>
           <h2 className="text-2xl font-bold text-gray-800 mb-2">Oops!</h2>
@@ -108,7 +108,7 @@ export default function CoursesPage() {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-gray-100 via-purple-50 to-gray-100 py-16 px-4 relative overflow-hidden">
+    <div className="min-h-screen bg-gradient-to-br from-gray-100 via-purple-50 to-gray-100 py-16 px-4 relative overflow-hidden font-oswald">
       {/* Enhanced Animated Background Elements */}
       <div className="fixed inset-0 overflow-hidden pointer-events-none">
         <div className="absolute -top-40 -right-40 w-80 h-80 bg-purple-200/30 rounded-full blur-3xl animate-blob"></div>

@@ -1,13 +1,75 @@
 import Link from 'next/link'
+import { useEffect, useState } from 'react'
 import { motion } from 'framer-motion'
+
 import About from './about'
 import CoursesPage from './courses'
 import LiveClasses from './live-classes'
 import Contact from './contact'
 import Image from 'next/image'
-import { FaMusic, FaPhone, FaEnvelope, FaMapMarkerAlt, FaFacebook, FaTwitter, FaInstagram, FaYoutube, FaLinkedin, FaClock, FaGraduationCap, FaUsers, FaAward, FaHeart, FaStar } from 'react-icons/fa'
+import { FaMusic, FaPhone, FaEnvelope, FaMapMarkerAlt, FaFacebook, FaTwitter, FaInstagram, FaYoutube, FaLinkedin, FaClock, FaGraduationCap, FaUsers, FaAward, FaHeart, FaStar, FaWhatsapp } from 'react-icons/fa'
 
 export default function Home() {
+  const achievementImages = [
+    '/images/acheivement/images1.jpeg',
+    '/images/acheivement/images2.jpeg',
+    '/images/acheivement/images3.jpeg',
+    '/images/acheivement/images4.jpeg',
+    '/images/acheivement/images5.jpeg',
+    '/images/acheivement/images6.jpeg',
+    '/images/acheivement/images7.jpeg',
+    '/images/acheivement/images8.jpeg',
+  ]
+
+  const testimonials = [
+    {
+      name: 'Atul Dixit',
+      role: 'Guitar Student',
+      content:
+        'Learning with Ddhawal sir has been a wonderful experience—he is warm, considerate, and consistently patient, which makes lessons comfortable and motivating. His knowledge and talent really show in the way he explains concepts clearly and helps correct mistakes without rushing. Strongly recommending Muziik Katta to anyone who wants to learn Guitar, Flute, Keyboard, or Ukulele with the right guidance.',
+    },
+    {
+      name: 'Abhishek Ushekwar',
+      role: 'Guitar Servicing at Muziik Katta',
+      content:
+        "Got my guitar strung and serviced at Muziik Katta and I couldn’t be happier with the experience. Mr. Dhaval is extremely polite, professional, and clearly knows his craft inside out. He handled my guitar with great care and gave it a fresh new life — it sounds and feels fantastic now! What stood out the most was his attention to detail and the genuine passion he brings to his work. On top of that, the pricing was very reasonable, especially considering the high quality of service. Highly recommend Muziik Katta to anyone looking for trustworthy and expert guitar servicing.",
+    },
+    {
+      name: 'Praraji Chopde',
+      role: 'Music Student',
+      content:
+        'An amazing music teacher! Very patient, knowledgeable, and passionate about teaching. Lessons are always enjoyable, well-structured, and motivating. I’ve learned so much and gained confidence because of their guidance. Highly recommend to anyone who wants to truly enjoy learning music!',
+    },
+    {
+      name: 'Prateek Dongre',
+      role: 'Guitar Student',
+      content:
+        'I’ve been taking guitar classes here for a while, and it’s been a fantastic experience! The teaching style is patient, easy to follow, and really helps build confidence. I’ve noticed huge improvements in my playing and understanding of music. Highly recommended for anyone who wants to learn guitar the right way!',
+    },
+    {
+      name: 'Ajay Mohite',
+      role: "Parent – Piano Student",
+      content:
+        "We are very happy with our daughter's piano learning experience at Muziik Katta, Kharadi. Dhawal Mulay Sir teaches with great patience and ensures each concept is understood clearly. He maintains a perfect balance of discipline and encouragement during class. Our daughter looks forward to every session and has developed a genuine interest in music. Thank you for nurturing her talent so well!",
+    },
+  ]
+
+  // const [testimonialIndex, setTestimonialIndex] = useState(0)
+  // const [testimonialDirection, setTestimonialDirection] = useState<1 | -1>(1)
+
+  const [testimonialIndex, setTestimonialIndex] = useState(0)
+  const [testimonialDirection, setTestimonialDirection] = useState<1 | -1>(1)
+
+  useEffect(() => {
+    if (testimonials.length <= 1) return
+    const id = setInterval(() => {
+      setTestimonialDirection(1)
+      setTestimonialIndex((prev) => (prev + 1) % testimonials.length)
+    }, 6000)
+
+    return () => clearInterval(id)
+  }, [testimonials.length])
+
   return (
     <div className="w-full">
       {/* Home Section - Full Width */}
@@ -81,7 +143,7 @@ export default function Home() {
             >
               <span className="text-white font-extrabold">Feel the Music.</span>{' '}
               <span className="text-white font-extrabold">Learn the Art.</span>{' '}
-              <span className="text-red-500 font-black">Join MusicKatta.</span>
+              <span className="text-red-500 font-black">Join Muziik Katta.</span>
             </motion.h1>
             
             <motion.p
@@ -105,12 +167,12 @@ export default function Home() {
               >
                 Explore Courses
               </Link>
-              <Link 
+              {/* <Link 
                 href="#live" 
                 className="bg-transparent border-2 border-white text-white hover:bg-white/10 px-8 py-3 rounded-lg font-oswald font-bold text-lg transition-all duration-300 transform hover:scale-105 text-center tracking-wide uppercase"
               >
                 Join Live Classes
-              </Link>
+              </Link> */}
             </motion.div>
 
             {/* Equalizer bars positioned below buttons */}
@@ -222,6 +284,46 @@ export default function Home() {
         </div>
       </section>
 
+      <section className="w-full bg-white py-16">
+        <div className="max-w-7xl mx-auto px-4 flex flex-col lg:flex-row items-center gap-10">
+          <div className="relative w-full max-w-sm aspect-[5/5] rounded-3xl overflow-hidden shadow-2xl bg-gray-100 group">
+            <Image
+              src="/images/acheivement/owner.jpeg"
+              alt="Dhavval Mulay - Music Educator"
+              fill
+              className="object-cover transition-transform duration-500 group-hover:scale-110"
+            />
+          </div>
+
+          <div className="w-full">
+            <p className="text-sm font-oswald font-semibold uppercase tracking-[0.25em] text-red-500 mb-2">
+              About Me
+            </p>
+            <h2 className="text-2xl md:text-3xl lg:text-4xl font-oswald font-black text-gray-900 mb-4 leading-tight">
+              Dhavval Mulay
+            </h2>
+            <p className="text-sm md:text-base font-oswald font-semibold text-gray-500 mb-6">
+              Guitarist, Singer & Trinity-Certified Music Educator
+            </p>
+            <div className="space-y-4 text-gray-700 text-sm md:text-base leading-relaxed font-oswald font-medium">
+              <p>
+                Dhavval Mulay is a passionate guitarist and singer with over 15 years of experience in music education.
+                He has successfully trained more than 5,000 students, inspiring learners of all ages to discover their musical potential.
+              </p>
+              <p>
+                A Trinity-certified music educator, Dhavval Mulay has worked with reputed institutions such as Lexicon International School and
+                HDFC School, Pune, bringing structured, high-quality music education into academic environments.
+              </p>
+              <p>
+                He specializes in teaching guitar, keyboard, ukulele, and vocals, blending strong technical foundations with creativity and
+                performance-oriented training. Known for his engaging teaching style and deep musical knowledge, Dhavval Mulay continues to
+                shape confident musicians and performers year after year.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* About Section - Full Width */}
       <section id="about" className="anchor-section w-full">
         <About />
@@ -232,13 +334,336 @@ export default function Home() {
         <CoursesPage />
       </section>
 
+      <section className="w-full bg-gray-50 py-16 font-oswald">
+        <div className="max-w-7xl mx-auto px-4">
+          <div className="flex items-center justify-between flex-wrap gap-4 mb-10">
+            <div className="flex items-center gap-3">
+              <div className="w-10 h-10 rounded-full bg-gradient-to-r from-yellow-500 to-orange-500 flex items-center justify-center text-white shadow-lg">
+                <FaAward className="w-5 h-5" />
+              </div>
+              <div>
+                <h2 className="text-2xl md:text-3xl font-oswald font-black tracking-wide text-gray-900">
+                  Achievements by students
+                </h2>
+                <p className="text-sm md:text-base text-gray-600 font-oswald font-medium">
+                  Celebrating real performances and milestones from our Muziik Katta family.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 font-oswald">
+            {achievementImages.map((src, index) => (
+              <motion.div
+                key={src}
+                className="relative group cursor-pointer"
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.4, delay: index * 0.05 }}
+                whileHover={{ y: -8 }}
+              >
+                <div className="relative w-full h-60 md:h-72 rounded-3xl overflow-hidden shadow-md group-hover:shadow-2xl transition-shadow duration-300">
+                  <Image
+                    src={src}
+                    alt={`Student achievement ${index + 1}`}
+                    fill
+                    className="object-cover transition-transform duration-500 group-hover:scale-110"
+                  />
+
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent opacity-60 group-hover:opacity-80 transition-opacity duration-300" />
+
+                  <div className="absolute inset-x-4 bottom-4 flex items-center justify-between text-white">
+                    <div>
+                      <p className="text-[11px] md:text-xs uppercase tracking-[0.18em] font-semibold text-gray-200">
+                        Student Achievement
+                      </p>
+                      <p className="text-sm md:text-base font-bold leading-tight">
+                        Spotlight #{index + 1}
+                      </p>
+                    </div>
+                    <div className="flex items-center gap-1 bg-white/10 px-2 py-1 rounded-full text-[10px] md:text-xs backdrop-blur-sm border border-white/20">
+                      <FaStar className="text-yellow-300 w-3 h-3" />
+                      <span className="font-semibold">Featured</span>
+                    </div>
+                  </div>
+                </div>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* Live Classes Section - Full Width */}
-      <section id="live" className="anchor-section w-full">
+      <section id="live" className="anchor-section w-full font-oswald">
         <LiveClasses />
       </section>
 
+      {/* <section className="w-full bg-white py-16">
+        <div className="max-w-7xl mx-auto px-4">
+          <div className="mb-10 text-center">
+            <p className="text-xs md:text-sm font-oswald font-semibold uppercase tracking-[0.25em] text-gray-500 mb-1">
+              Voices of Muziik Katta
+            </p>
+            <h2 className="text-2xl md:text-3xl font-oswald font-black text-gray-900 mb-2">
+              EXCELLENT
+            </h2>
+            <div className="flex items-center justify-center gap-1 mb-1">
+              {Array.from({ length: 5 }).map((_, i) => (
+                <FaStar key={i} className="w-5 h-5 text-yellow-400" />
+              ))}
+            </div>
+            <p className="text-xs md:text-sm font-oswald text-gray-600 mb-2">
+              Based on 158 reviews
+            </p>
+            <p className="text-sm md:text-base font-oswald font-semibold tracking-wide">
+              <span className="text-[#4285F4]">G</span>
+              <span className="text-[#EA4335]">o</span>
+              <span className="text-[#FBBC05]">o</span>
+              <span className="text-[#4285F4]">g</span>
+              <span className="text-[#34A853]">l</span>
+              <span className="text-[#EA4335]">e</span>
+            </p>
+          </div>
+          <div className="relative">
+            <motion.div
+              key={testimonialIndex}
+              className="relative"
+              initial={{ opacity: 0, x: testimonialDirection > 0 ? 80 : -80 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ duration: 0.45, ease: 'easeOut' }}
+            >
+              <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
+                {visibleTestimonials.map((item, index) => (
+                  <motion.div
+                    key={item.name + index}
+                    initial={{ opacity: 0, y: 20 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true }}
+                    transition={{ duration: 0.4, delay: index * 0.08 }}
+                    className="relative bg-white rounded-2xl shadow-md border border-gray-100 p-6 flex flex-col h-full hover:shadow-xl transition-shadow duration-300"
+                  >
+                    <div className="flex items-center gap-3 mb-4">
+                      <div className="w-10 h-10 rounded-full bg-gradient-to-r from-red-500 to-pink-500 flex items-center justify-center text-white font-oswald font-bold text-sm">
+                        {item.name
+                          .split(' ')
+                          .filter(Boolean)
+                          .slice(0, 2)
+                          .map((part) => part[0])
+                          .join('')}
+                      </div>
+                      <div>
+                        <p className="text-sm md:text-base font-oswald font-semibold text-gray-900">
+                          {item.name}
+                        </p>
+                        <p className="text-xs md:text-xs font-oswald text-gray-500">
+                          {item.role}
+                        </p>
+                      </div>
+                    </div>
+
+                    <div className="flex items-center gap-1 mb-3">
+                      {Array.from({ length: 5 }).map((_, i) => (
+                        <FaStar key={i} className="w-4 h-4 text-yellow-400" />
+                      ))}
+                      <span className="text-xs font-oswald font-semibold text-gray-600 ml-1">5.0</span>
+                    </div>
+
+                    <p className="text-sm md:text-[15px] leading-relaxed text-gray-700 font-oswald flex-1">
+                      {item.content}
+                    </p>
+                  </motion.div>
+                ))}
+              </div>
+
+              {testimonials.length > 3 && (
+                <>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setTestimonialIndex((prev) => {
+                        setTestimonialDirection(-1)
+                        return (prev - 1 + testimonials.length) % testimonials.length
+                      })
+                    }
+
+                    className="hidden md:flex absolute left-0 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-white shadow-lg border border-gray-200 items-center justify-center text-gray-700 hover:bg-gray-50"
+                  >
+                    <span className="sr-only">Previous testimonials</span>
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      className="w-4 h-4"
+                    >
+                      <polyline points="15 18 9 12 15 6" />
+                    </svg>
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setTestimonialIndex((prev) => {
+                        setTestimonialDirection(1)
+                        return (prev + 1) % testimonials.length
+                      })
+                    }
+
+                    className="hidden md:flex absolute right-0 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-white shadow-lg border border-gray-200 items-center justify-center text-gray-700 hover:bg-gray-50"
+                  >
+                    <span className="sr-only">Next testimonials</span>
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      className="w-4 h-4"
+                    >
+                      <polyline points="9 18 15 12 9 6" />
+                    </svg>
+                  </button>
+                </>
+              )}
+            </motion.div>
+          </div>
+        </div>
+      </section> */}
+
+
+      <section className="w-full bg-white py-9">
+  <div className="max-w-7xl mx-auto px-4">
+    <div className="mb-10 text-center">
+      <p className="text-xs md:text-sm font-oswald font-semibold uppercase tracking-[0.25em] text-gray-500 mb-1">
+        Voices of Muziik Katta
+      </p>
+      <h2 className="text-2xl md:text-3xl font-oswald font-black text-gray-900 mb-2">
+        EXCELLENT
+      </h2>
+      <div className="flex items-center justify-center gap-1 mb-1">
+        {Array.from({ length: 5 }).map((_, i) => (
+          <FaStar key={i} className="w-5 h-5 text-yellow-400" />
+        ))}
+      </div>
+      <p className="text-xs md:text-sm font-oswald text-gray-600 mb-2">
+        Based on 158 reviews
+      </p>
+      <p className="text-sm md:text-base font-oswald font-semibold tracking-wide">
+        <span className="text-[#4285F4]">G</span>
+        <span className="text-[#EA4335]">o</span>
+        <span className="text-[#FBBC05]">o</span>
+        <span className="text-[#4285F4]">g</span>
+        <span className="text-[#34A853]">l</span>
+        <span className="text-[#EA4335]">e</span>
+      </p>
+    </div>
+
+    <div className="relative h-[320px] md:h-[300px] overflow-hidden">
+      <motion.div
+        key={testimonials[testimonialIndex]?.name}
+        initial={{ opacity: 0, x: testimonialDirection > 0 ? 80 : -80 }}
+        animate={{ opacity: 1, x: 0 }}
+        transition={{ duration: 0.5, ease: 'easeOut' }}
+        className="absolute inset-0 flex items-center justify-center"
+      >
+        <div className="max-w-2xl w-full bg-white rounded-2xl shadow-lg border border-gray-100 p-4 md:p-6 flex flex-col">
+          <div className="flex items-center gap-3 mb-4">
+            <div className="w-10 h-10 rounded-full bg-gradient-to-r from-red-500 to-pink-500 flex items-center justify-center text-white font-oswald font-bold text-sm">
+              {testimonials[testimonialIndex]?.name
+                ?.split(' ')
+                ?.filter(Boolean)
+                ?.slice(0, 2)
+                ?.map(part => part[0])
+                ?.join('')}
+            </div>
+            <div>
+              <p className="text-base md:text-lg font-oswald font-semibold text-gray-900">
+                {testimonials[testimonialIndex]?.name}
+              </p>
+              <p className="text-xs md:text-sm font-oswald text-gray-500">
+                {testimonials[testimonialIndex]?.role}
+              </p>
+            </div>
+          </div>
+
+          <div className="flex items-center gap-1 mb-3">
+            {Array.from({ length: 5 }).map((_, i) => (
+              <FaStar key={i} className="w-4 h-4 text-yellow-400" />
+            ))}
+            <span className="text-xs font-oswald font-semibold text-gray-600 ml-1">
+              5.0
+            </span>
+          </div>
+
+          <p className="text-sm md:text-base leading-relaxed text-gray-700 font-oswald flex-1">
+            {testimonials[testimonialIndex]?.content}
+          </p>
+        </div>
+      </motion.div>
+
+      {testimonials.length > 1 && (
+        <>
+          {/* Left arrow */}
+          <button
+            type="button"
+            onClick={() => {
+              setTestimonialDirection(-1)
+              setTestimonialIndex(prev => (prev - 1 + testimonials.length) % testimonials.length)
+            }}
+            className="hidden md:flex absolute left-0 top-1/2 -translate-y-1/2 z-30 w-10 h-10 rounded-full bg-white shadow-lg border border-gray-200 items-center justify-center text-gray-700 hover:bg-gray-50"
+          >
+            <span className="sr-only">Previous testimonial</span>
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              className="w-5 h-5"
+            >
+              <polyline points="15 18 9 12 15 6" />
+            </svg>
+          </button>
+
+          {/* Right arrow */}
+          <button
+            type="button"
+            onClick={() => {
+              setTestimonialDirection(1)
+              setTestimonialIndex(prev => (prev + 1) % testimonials.length)
+            }}
+            className="hidden md:flex absolute right-0 top-1/2 -translate-y-1/2 z-30 w-10 h-10 rounded-full bg-white shadow-lg border border-gray-200 items-center justify-center text-gray-700 hover:bg-gray-50"
+          >
+            <span className="sr-only">Next testimonial</span>
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              className="w-5 h-5"
+            >
+              <polyline points="9 18 15 12 9 6" />
+            </svg>
+          </button>
+        </>
+      )}
+    </div>
+  </div>
+</section>
+
       {/* Contact Section - Full Width */}
-      <section id="contact" className="anchor-section w-full">
+      <section id="contact" className="anchor-section w-full font-oswald">
         <Contact />
       </section>
 
@@ -251,7 +676,7 @@ export default function Home() {
         transition={{ duration: 0.8 }}
       >
         {/* Enhanced Animated Background Elements */}
-        <div className="absolute inset-0 pointer-events-none overflow-hidden">
+        <div className="absolute inset-0 pointer-events-none overflow-hidden font-oswald">
           {/* Lighter Gradient Orbs */}
           <div className="absolute -top-40 -right-40 w-96 h-96 bg-gradient-to-br from-purple-100/50 to-pink-100/50 rounded-full blur-3xl animate-blob"></div>
           <div className="absolute -bottom-40 -left-40 w-96 h-96 bg-gradient-to-br from-blue-100/50 to-cyan-100/50 rounded-full blur-3xl animate-blob" style={{animationDelay: '2s'}}></div>
@@ -425,7 +850,7 @@ export default function Home() {
           </motion.div>
         </div>
 
-        <div className="relative z-10 max-w-7xl mx-auto px-4 py-16">
+        <div className="relative z-10 max-w-7xl mx-auto px-4 py-16 font-oswald">
           {/* Footer Header */}
           <motion.div 
             className="text-center mb-12"
@@ -443,7 +868,7 @@ export default function Home() {
             </motion.div>
             <h2 className="text-3xl md:text-4xl font-oswald font-black mb-4 tracking-wide">
               <span className="bg-gradient-to-r from-red-500 via-purple-600 to-pink-600 bg-clip-text text-transparent animate-pulse">
-                MusicKatta
+                Muziik Katta
               </span>
             </h2>
             <p className="text-gray-700 text-lg max-w-2xl mx-auto font-oswald font-semibold">
@@ -523,7 +948,7 @@ export default function Home() {
                   { name: 'Home', href: '#home' },
                   { name: 'About Us', href: '#about' },
                   { name: 'Courses', href: '#courses' },
-                  { name: 'Live Classes', href: '#live' },
+                  // { name: 'Live Classes', href: '#live' },
                   { name: 'Contact', href: '#contact' },
                   { name: 'Student Portal', href: '/dashboard' }
                 ].map((link, index) => (
@@ -607,7 +1032,7 @@ export default function Home() {
                   whileHover={{ scale: 1.05 }}
                 >
                   <FaEnvelope className="text-blue-500" />
-                  <span className="text-sm font-medium">hello@musickatta.com</span>
+                  <span className="text-sm font-medium">hello@Muziik Katta.com</span>
                 </motion.div>
                 <motion.div 
                   className="flex items-center gap-3 text-gray-600 hover:text-gray-800 transition-colors"
@@ -661,7 +1086,7 @@ export default function Home() {
               <p className="text-gray-700 flex items-center gap-2 font-oswald font-semibold">
                 © {new Date().getFullYear()}{' '}
                 <span className="bg-gradient-to-r from-red-500 to-pink-600 bg-clip-text text-transparent font-black">
-                  MusicKatta
+                  Muziik Katta
                 </span>
                 . All rights reserved. Made with <FaHeart className="text-red-500 animate-pulse" /> for{' '}
                 <span className="text-purple-600 font-bold">music lovers</span>.
@@ -675,6 +1100,17 @@ export default function Home() {
           </motion.div>
         </div>
       </motion.footer>
+
+      {/* WhatsApp Floating Button */}
+      <a 
+        href="https://wa.me/91XXXXXXXXXX" 
+        target="_blank" 
+        rel="noopener noreferrer"
+        className="fixed bottom-6 right-6 z-50 bg-green-500 text-white p-4 rounded-full shadow-lg hover:bg-green-600 transition-all duration-300 transform hover:scale-110 md:bottom-8 md:right-8"
+        aria-label="Chat on WhatsApp"
+      >
+        <FaWhatsapp className="w-6 h-6 md:w-7 md:h-7" />
+      </a>
 
       {/* Add custom styles for the animations */}
       <style jsx>{`

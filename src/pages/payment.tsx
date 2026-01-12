@@ -57,7 +57,7 @@ export default function PaymentPage() {
       key: RAZORPAY_KEY_ID,
       amount: amountInPaise.toString(),
       currency: 'INR',
-      name: 'MusicKatta',
+      name: 'Muziik Katta',
       description: 'Course Purchase',
       // order_id can be passed from backend for real payments
       handler: function (response: any) {
@@ -108,7 +108,7 @@ export default function PaymentPage() {
   }, [hasAutoOpened, isRazorpayReady, isProcessing, course])
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gray-900 px-4">
+    <div className="min-h-screen flex items-center justify-center bg-gray-900 px-4 font-oswald">
       <div className="w-full max-w-md bg-white rounded-2xl shadow-2xl p-8 text-center">
         <div className="flex items-center justify-center mb-4">
           <div className="w-10 h-10 rounded-xl bg-blue-600 flex items-center justify-center text-white mr-2">

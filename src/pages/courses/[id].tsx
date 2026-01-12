@@ -97,7 +97,7 @@ export default function CourseDetail() {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-gradient-to-br from-gray-900 via-purple-900 to-blue-900 flex items-center justify-center">
+      <div className="min-h-screen bg-gradient-to-br from-gray-900 via-purple-900 to-blue-900 flex items-center justify-center font-oswald">
         <div className="text-center">
           <div className="animate-spin rounded-full h-16 w-16 border-t-4 border-yellow-400 mx-auto mb-4"></div>
           <p className="text-white text-xl">Loading course details...</p>
@@ -108,7 +108,7 @@ export default function CourseDetail() {
 
   if (error) {
     return (
-      <div className="min-h-screen bg-gradient-to-br from-gray-900 via-purple-900 to-blue-900 flex items-center justify-center">
+      <div className="font-oswald min-h-screen bg-gradient-to-br from-gray-900 via-purple-900 to-blue-900 flex items-center justify-center">
         <div className="text-center bg-white/10 backdrop-blur-sm rounded-2xl p-8 max-w-md mx-4">
           <div className="text-5xl mb-4">⚠️</div>
           <h2 className="text-2xl font-bold text-white mb-2">Oops!</h2>
@@ -126,7 +126,7 @@ export default function CourseDetail() {
 
   if (!course) {
     return (
-      <div className="min-h-screen bg-gradient-to-br from-gray-900 via-purple-900 to-blue-900 flex items-center justify-center">
+      <div className="font-oswald min-h-screen bg-gradient-to-br from-gray-900 via-purple-900 to-blue-900 flex items-center justify-center">
         <div className="text-center bg-white/10 backdrop-blur-sm rounded-2xl p-8 max-w-md mx-4">
           <div className="text-5xl mb-4">🔍</div>
           <h2 className="text-2xl font-bold text-white mb-2">Course Not Found</h2>
@@ -221,7 +221,7 @@ export default function CourseDetail() {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-gray-900 via-purple-900 to-blue-900 pb-12">
+    <div className="font-oswald min-h-screen bg-gradient-to-br from-gray-900 via-purple-900 to-blue-900 pb-12">
       {/* Hero Section */}
       <div className="relative h-64 md:h-80 lg:h-96 rounded-b-3xl overflow-hidden">
         <Image 
@@ -261,7 +261,7 @@ export default function CourseDetail() {
             <div className="flex flex-wrap items-center gap-4 text-white/80">
               <div className="flex items-center gap-2">
                 <FaChalkboardTeacher className="w-4 h-4" />
-                <span>By Music Katta Instructor</span>
+                <span>By Muziik Katta Instructor</span>
               </div>
               <div className="flex items-center gap-1">
                 <FaStar className="w-4 h-4 text-yellow-400" />

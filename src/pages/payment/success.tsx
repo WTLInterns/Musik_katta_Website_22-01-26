@@ -59,7 +59,7 @@
 //             animate={{ opacity: 1, y: 0 }}
 //             transition={{ delay: 0.6, duration: 0.6 }}
 //           >
-//             Welcome to MusicKatta! Your musical journey begins now.
+//             Welcome to Muziik Katta! Your musical journey begins now.
 //           </motion.p>
           
 //           {/* Dashboard Button */}
@@ -205,7 +205,7 @@ export default function PaymentSuccess() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.6, duration: 0.6 }}
           >
-            Welcome to MusicKatta! Your musical journey begins now.
+            Welcome to Muziik Katta! Your musical journey begins now.
           </motion.p>
           
           {/* Dashboard Button */}

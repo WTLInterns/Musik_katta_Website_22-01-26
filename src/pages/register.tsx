@@ -95,7 +95,7 @@ export default function Register() {
 
       // Store success message in localStorage to show on success page
       localStorage.setItem("registrationSuccess", "true");
-      localStorage.setItem("registrationMessage", "Account created successfully! You can now access all features of MusicKatta.");
+      localStorage.setItem("registrationMessage", "Account created successfully! You can now access all features of Muziik Katta.");
 
       // Redirect to success page
       router.push("/register/success");
@@ -111,7 +111,7 @@ export default function Register() {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center p-4">
+    <div className="min-h-screen flex items-center justify-center p-4 font-oswald">
       {/* Main Register Container - REDUCED HEIGHT */}
       <div className="w-full max-w-4xl">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-0 rounded-2xl overflow-hidden shadow-2xl bg-white min-h-[450px]"> {/* Reduced from 500px to 450px */}
@@ -124,7 +124,7 @@ export default function Register() {
                 <div className="w-10 h-10 rounded-xl bg-white/20 backdrop-blur-sm flex items-center justify-center">
                   <FaMusic className="w-5 h-5 text-white" />
                 </div>
-                <span className="text-xl font-bold">MusicKatta</span>
+                <span className="text-xl font-bold">Muziik Katta</span>
               </div>
 
               {/* Main Heading */}
