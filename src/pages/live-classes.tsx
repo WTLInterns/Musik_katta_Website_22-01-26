@@ -36,9 +36,12 @@ export default function LiveClasses() {
       observer.observe(videoRef.current);
     }
 
+    // Capture the video element to use in cleanup
+    const videoElement = videoRef.current;
+    
     return () => {
-      if (videoRef.current) {
-        observer.unobserve(videoRef.current);
+      if (videoElement) {
+        observer.unobserve(videoElement);
       }
     };
   }, []);

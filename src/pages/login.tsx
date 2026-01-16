@@ -4,6 +4,7 @@ import React, { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { FaGoogle, FaMusic, FaUsers, FaChalkboardTeacher, FaTimes } from "react-icons/fa";
+import Image from "next/image";
 
 export default function Login() {
   const router = useRouter();
@@ -212,7 +213,7 @@ export default function Login() {
                 </h2>
                 {!isLoggedIn && (
                   <p className="text-gray-600 text-sm">
-                    Don't have an account?{" "}
+                    Don&#39;t have an account?{" "}
                     <Link href="/register" className="text-blue-600 hover:text-blue-700 font-semibold transition-colors">
                       Sign up
                     </Link>
@@ -225,9 +226,11 @@ export default function Login() {
                 <div className="text-center">
                   <div className="flex flex-col items-center">
                     {user.profile ? (
-                      <img 
+                      <Image 
                         src={user.profile} 
                         alt={user.name} 
+                        width={96}
+                        height={96}
                         className="w-24 h-24 rounded-full object-cover border-4 border-white shadow-lg mb-4"
                       />
                     ) : (

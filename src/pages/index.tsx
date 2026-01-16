@@ -51,9 +51,12 @@ function StudentVideoPlayer({ src, title, index, totalVideos }: {
       observer.observe(videoRef.current)
     }
 
+    // Capture the video element to use in cleanup
+    const videoElement = videoRef.current;
+    
     return () => {
-      if (videoRef.current) {
-        observer.unobserve(videoRef.current)
+      if (videoElement) {
+        observer.unobserve(videoElement)
       }
     }
   }, [isVisible, currentPlayingIndex, index, setCurrentPlayingIndex])
@@ -648,7 +651,7 @@ export default function Home() {
                 
                 <div className="flex justify-center">
                   <Image
-                    src={achievementImages[selectedImageIndex]}
+                    src={achievementImages[selectedImageIndex].image}
                     alt={`Student achievement ${selectedImageIndex + 1}`}
                     width={800}
                     height={600}

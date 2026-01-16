@@ -129,7 +129,7 @@ export default function CourseDetail() {
         <div className="text-center bg-white/10 backdrop-blur-sm rounded-2xl p-8 max-w-md mx-4">
           <div className="text-5xl mb-4">🔍</div>
           <h2 className="text-2xl font-bold text-white mb-2">Course Not Found</h2>
-          <p className="text-white/80 mb-6">The course you're looking for doesn't exist or has been removed.</p>
+          <p className="text-white/80 mb-6">The course you&#39;re looking for doesn&#39;t exist or has been removed.</p>
           <button 
             onClick={() => router.push('/courses')}
             className="px-6 py-3 bg-gradient-to-r from-yellow-400 to-orange-500 text-gray-900 rounded-lg font-bold hover:from-yellow-300 hover:to-orange-400 transition-all"
@@ -195,6 +195,7 @@ export default function CourseDetail() {
       if (storedUser) {
         try {
           const userData = JSON.parse(storedUser)
+                    
           if (userData && userData.isLoggedIn) {
             loggedIn = true
           }

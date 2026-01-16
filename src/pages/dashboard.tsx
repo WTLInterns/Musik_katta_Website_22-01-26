@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
+import Image from "next/image";
 import Navbar from "@/components/Navbar";
 import Link from "next/link";
 
@@ -61,9 +62,11 @@ export default function Dashboard() {
                 
                 <div className="flex flex-col items-center">
                   {user.profile ? (
-                    <img 
+                    <Image 
                       src={user.profile} 
                       alt={user.name} 
+                      width={128}
+                      height={128}
                       className="w-32 h-32 rounded-full object-cover border-4 border-white shadow-xl mb-6"
                     />
                   ) : (
@@ -85,7 +88,7 @@ export default function Dashboard() {
                         <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
                       </svg>
                       <span className="ml-2 text-sm font-medium text-blue-800">
-                        You're logged in with {user.loginMethod === 'google' ? 'Google' : 'Email'}
+                        You&#39;re logged in with {user.loginMethod === 'google' ? 'Google' : 'Email'}
                       </span>
                     </div>
                   </div>

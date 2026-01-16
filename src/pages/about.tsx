@@ -81,9 +81,12 @@ export default function About() {
       observer.observe(videoRef.current);
     }
 
+    // Copy the current value of the ref to a variable to use in cleanup
+    const videoElement = videoRef.current;
+
     return () => {
-      if (videoRef.current) {
-        observer.unobserve(videoRef.current);
+      if (videoElement) {
+        observer.unobserve(videoElement);
       }
     };
   }, [])
@@ -339,7 +342,7 @@ export default function About() {
                 Muziik Katta is a dedicated music academy where passion meets professional training. Founded and led by Dhavval Mulay, an experienced and certified music educator, the academy offers structured and high-quality training in guitar, ukulele, keyboard, and vocals.
               </p>
               <p className="text-gray-600 leading-relaxed">
-                At Muziik Katta, students of all age groups are guided through a well-planned curriculum that focuses on strong fundamentals, practical skills, and performance confidence. With Dhavval Mulay's years of teaching and stage experience, students receive personalized attention and professional guidance to help them grow as confident musicians.
+                At Muziik Katta, students of all age groups are guided through a well-planned curriculum that focuses on strong fundamentals, practical skills, and performance confidence. With Dhavval Mulay&#39;s years of teaching and stage experience, students receive personalized attention and professional guidance to help them grow as confident musicians.
               </p>
               <p className="text-gray-600 leading-relaxed">
                 Whether you are a beginner or looking to refine your musical skills, Muziik Katta provides a supportive, creative, and disciplined learning environment where music truly comes alive. 🎶
@@ -375,7 +378,7 @@ export default function About() {
               </span>?
             </h2>
             <p className="text-lg text-gray-600 max-w-2xl mx-auto">
-              We've reimagined music education for the digital age with features designed 
+              We&#39;ve reimagined music education for the digital age with features designed 
               to accelerate your learning journey.
             </p>
           </div>

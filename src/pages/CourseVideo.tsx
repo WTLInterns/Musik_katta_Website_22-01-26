@@ -111,7 +111,7 @@ export default function CourseVideoPage() {
           </div>
           <h1 className="text-2xl font-bold text-gray-800 mb-2">No Course Found</h1>
           <p className="text-gray-600 mb-6">
-            We couldn't detect a purchased course. Please enroll in a course to start learning.
+            We couldn&#39;t detect a purchased course. Please enroll in a course to start learning.
           </p>
           <button
             onClick={() => router.push("/courses")}

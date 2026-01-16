@@ -150,7 +150,7 @@ export default function CoursesPage() {
             whileHover={{ scale: 1.05 }}
           >
             Master Your Music Journey <motion.span 
-              className='text-red-500 inline-block'
+              className="text-red-500 inline-block"
               animate={{ 
                 textShadow: [
                   '0 0 5px rgba(239,68,68,0.5)',
@@ -169,13 +169,13 @@ export default function CoursesPage() {
             transition={{ delay: 0.4, duration: 0.6 }}
           >
             Transform your passion into skill with our expertly crafted courses. 
-            From beginner to pro, we've got your musical growth covered.
+            From beginner to pro, we&#39;ve got your musical growth covered.
           </motion.p>
           
           {courses.length === 0 && (
             <div className="mt-8 p-6 bg-white/80 backdrop-blur-sm rounded-xl shadow-lg max-w-2xl mx-auto">
               <h3 className="text-xl font-semibold text-gray-800 mb-2">No Courses Available</h3>
-              <p className="text-gray-600">We're working on adding new courses. Please check back later!</p>
+              <p className="text-gray-600">We&#39;re working on adding new courses. Please check back later!</p>
             </div>
           )}
         </motion.div>

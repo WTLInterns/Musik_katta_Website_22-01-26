@@ -190,7 +190,7 @@ export default function Contact() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.3, duration: 0.8 }}
             >
-              Let's <span className="bg-gradient-to-r from-purple-600 to-pink-600 bg-clip-text text-transparent">Connect</span>
+              Let&#39;s <span className="bg-gradient-to-r from-purple-600 to-pink-600 bg-clip-text text-transparent">Connect</span>
             </motion.h1>
             
             <motion.p 
@@ -199,7 +199,7 @@ export default function Contact() {
               animate={{ opacity: 1 }}
               transition={{ delay: 0.6, duration: 0.8 }}
             >
-              Ready to start your musical journey? We're here to guide you every step of the way.
+              Ready to start your musical journey? We&#39;re here to guide you every step of the way.
             </motion.p>
           </motion.div>
 

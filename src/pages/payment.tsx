@@ -1,5 +1,5 @@
 import { useRouter } from 'next/router'
-import { useEffect, useState } from 'react'
+import { useEffect, useState, useCallback } from 'react'
 import { addPurchase } from '@/lib/auth'
 import Image from 'next/image'
 import { motion } from 'framer-motion'
@@ -61,7 +61,7 @@ export default function PaymentPage() {
     document.body.appendChild(script)
   }, [])
 
-  const handlePayWithRazorpay = () => {
+  const handlePayWithRazorpay = useCallback(() => {
     if (!course || typeof course !== 'string') return
 
     if (!isRazorpayReady || typeof window === 'undefined' || !window.Razorpay) {
@@ -113,7 +113,7 @@ export default function PaymentPage() {
     })
 
     rzp.open()
-  }
+  }, [course, isRazorpayReady, amountInRupees, router])
 
   // Automatically open Razorpay when arriving on this page from Buy Now
   useEffect(() => {
@@ -128,7 +128,7 @@ export default function PaymentPage() {
       setHasAutoOpened(true)
       handlePayWithRazorpay()
     }
-  }, [hasAutoOpened, isRazorpayReady, isProcessing, course, amountInRupees])
+  }, [hasAutoOpened, isRazorpayReady, isProcessing, course, amountInRupees, handlePayWithRazorpay])
 
   return (
     <div className="min-h-screen flex items-center justify-center bg-gray-900 px-4 font-oswald">

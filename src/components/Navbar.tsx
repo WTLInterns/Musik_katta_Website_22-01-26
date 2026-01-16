@@ -1,6 +1,6 @@
 import Link from 'next/link'
 import { FaYoutube, FaInstagram } from 'react-icons/fa'
-import { useState, useEffect, useRef } from 'react'
+import { useState, useEffect, useRef, useCallback } from 'react'
 import { useRouter } from 'next/router'
 import Image from 'next/image'
 
@@ -11,6 +11,22 @@ export default function Navbar() {
   const [isProfileDropdownOpen, setIsProfileDropdownOpen] = useState(false)
   const profileDropdownRef = useRef<HTMLDivElement>(null)
   const router = useRouter()
+
+  const handleLogout = useCallback(() => {
+    // Remove user data from localStorage
+    localStorage.removeItem("user")
+    localStorage.removeItem("userId")
+    localStorage.removeItem('mk_user')
+    localStorage.removeItem("authToken")
+    
+    // Update state
+    setIsLoggedIn(false)
+    setUser(null)
+    setIsProfileDropdownOpen(false)
+    
+    // Redirect to home
+    router.push("/")
+  }, [router])
 
   // Check if user is logged in
   useEffect(() => {
@@ -54,7 +70,7 @@ export default function Navbar() {
         console.error("Error parsing user data:", e)
       }
     }
-  }, [])
+  }, [handleLogout])
 
   // Close dropdown when clicking outside
   useEffect(() => {
@@ -69,22 +85,6 @@ export default function Navbar() {
       document.removeEventListener("mousedown", handleClickOutside)
     }
   }, [])
-
-  const handleLogout = () => {
-    // Remove user data from localStorage
-    localStorage.removeItem("user")
-    localStorage.removeItem("userId")
-    localStorage.removeItem('mk_user')
-    localStorage.removeItem("authToken")
-    
-    // Update state
-    setIsLoggedIn(false)
-    setUser(null)
-    setIsProfileDropdownOpen(false)
-    
-    // Redirect to home
-    router.push("/")
-  }
 
   const toggleProfileDropdown = () => {
     setIsProfileDropdownOpen(!isProfileDropdownOpen)
@@ -141,9 +141,11 @@ export default function Navbar() {
                   >
                     <div className="relative">
                       {user.profile ? (
-                        <img
+                        <Image
                           src={user.profile}
                           alt={user.name}
+                          width={36}
+                          height={36}
                           className="w-9 h-9 rounded-full object-cover border-2 border-white/70 shadow-md"
                         />
                       ) : (
@@ -179,9 +181,11 @@ export default function Navbar() {
                       <div className="px-4 py-3 bg-gradient-to-r from-blue-600/10 to-pink-600/10 border-b border-gray-200">
                         <div className="flex items-center gap-3">
                           {user.profile ? (
-                            <img
+                            <Image
                               src={user.profile}
                               alt={user.name}
+                              width={40}
+                              height={40}
                               className="w-10 h-10 rounded-full object-cover border border-gray-200"
                             />
                           ) : (
@@ -285,9 +289,11 @@ export default function Navbar() {
                   <div className="mx-2 mb-2 rounded-2xl border border-white/10 bg-white/10 backdrop-blur-md p-3">
                     <div className="flex items-center gap-3">
                       {user.profile ? (
-                        <img
+                        <Image
                           src={user.profile}
                           alt={user.name}
+                          width={44}
+                          height={44}
                           className="w-11 h-11 rounded-full object-cover border-2 border-white/70"
                         />
                       ) : (
