@@ -1,14 +1,22 @@
 import Image from 'next/image'
-import { useEffect, useState } from 'react'
-import { FaUsers, FaMusic, FaGuitar, FaHeadphones, FaStar, FaAward, FaPlay, FaChartLine, FaGlobe, FaHeart } from 'react-icons/fa'
+import { useEffect, useState, useRef, type FormEvent } from 'react'
+import { FaUsers, FaMusic, FaGuitar, FaHeadphones, FaStar, FaAward, FaPlay, FaChartLine, FaGlobe, FaHeart, FaTimes } from 'react-icons/fa'
 import { useRouter } from 'next/navigation'
-import { motion } from 'framer-motion'
+import { motion, AnimatePresence } from 'framer-motion'
 
 export default function About() {
   const router = useRouter();
   const [students, setStudents] = useState(0)
   const [classes, setClasses] = useState(0)
   const [courses, setCourses] = useState(0)
+  const [isVideoVisible, setIsVideoVisible] = useState(false)
+  const [isDemoModalOpen, setIsDemoModalOpen] = useState(false)
+  const [isBookDemoModalOpen, setIsBookDemoModalOpen] = useState(false)
+  const [bookDemoFullName, setBookDemoFullName] = useState('')
+  const [bookDemoMobile, setBookDemoMobile] = useState('')
+  const [bookDemoInstrument, setBookDemoInstrument] = useState('')
+  const [bookDemoError, setBookDemoError] = useState<string | null>(null)
+  const videoRef = useRef<HTMLVideoElement>(null)
 
   useEffect(() => {
     const animate = (target: number, setter: (n: number) => void, duration = 2000) => {
@@ -25,10 +33,109 @@ export default function About() {
       }, 20);
     }
     
-    animate(1250, setStudents, 1800);
-    animate(65, setClasses, 1600);
-    animate(15, setCourses, 1400);
+    animate(5000, setStudents, 1800);
+    animate(15, setClasses, 1600);
+    animate(5, setCourses, 1400);
   }, [])
+
+  useEffect(() => {
+    if (!isBookDemoModalOpen && !isDemoModalOpen) return;
+
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setIsBookDemoModalOpen(false);
+        setIsDemoModalOpen(false);
+      }
+    };
+
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [isBookDemoModalOpen, isDemoModalOpen])
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            setIsVideoVisible(true);
+            if (videoRef.current) {
+              videoRef.current.play().catch((error) => {
+                console.log('Autoplay was prevented:', error);
+              });
+            }
+          } else {
+            setIsVideoVisible(false);
+            if (videoRef.current) {
+              videoRef.current.pause();
+              videoRef.current.currentTime = 0;
+            }
+          }
+        });
+      },
+      {
+        threshold: 0.5, // Video is considered visible when 50% is in view
+      }
+    );
+
+    if (videoRef.current) {
+      observer.observe(videoRef.current);
+    }
+
+    return () => {
+      if (videoRef.current) {
+        observer.unobserve(videoRef.current);
+      }
+    };
+  }, [])
+
+  const handleStartJourney = () => {
+    router.push('/register');
+  }
+
+  const handlePlayVideo = () => {
+    setIsDemoModalOpen(true);
+  }
+
+  const handleStartFreeTrial = () => {
+    router.push('/register');
+  }
+
+  const handleBookDemo = () => {
+    setBookDemoError(null);
+    setIsBookDemoModalOpen(true);
+  }
+
+  const handleSubmitBookDemo = (e: FormEvent) => {
+    e.preventDefault();
+    setBookDemoError(null);
+
+    const fullName = bookDemoFullName.trim();
+    const mobile = bookDemoMobile.trim();
+    const instrument = bookDemoInstrument.trim();
+
+    if (!fullName) {
+      setBookDemoError('Please enter your full name.')
+      return;
+    }
+
+    const digitsOnly = mobile.replace(/\D/g, '');
+    if (digitsOnly.length < 10) {
+      setBookDemoError('Please enter a valid mobile number.')
+      return;
+    }
+
+    if (!instrument) {
+      setBookDemoError('Please select an instrument type.')
+      return;
+    }
+
+    const phone = '919527243062';
+    const message = `Book Demo Class%0AFull Name: ${encodeURIComponent(fullName)}%0AMobile: ${encodeURIComponent(digitsOnly)}%0AInstrument: ${encodeURIComponent(instrument)}`;
+    const url = `https://wa.me/${phone}?text=${message}`;
+
+    window.open(url, '_blank', 'noopener,noreferrer');
+    setIsBookDemoModalOpen(false);
+  }
 
   const features = [
     {
@@ -37,12 +144,7 @@ export default function About() {
       description: "Structured learning paths for guitar, ukulele, piano, and more",
       gradient: "from-purple-500 to-pink-500"
     },
-    {
-      icon: <FaUsers className="w-8 h-8" />,
-      title: "Live Interactive Classes",
-      description: "Real-time sessions with expert instructors and peer collaboration",
-      gradient: "from-blue-500 to-cyan-500"
-    },
+    
     {
       icon: <FaHeadphones className="w-8 h-8" />,
       title: "Personalized Feedback",
@@ -56,22 +158,6 @@ export default function About() {
       gradient: "from-orange-500 to-red-500"
     }
   ]
-
-  const handleStartJourney = () => {
-    router.push('/register');
-  }
-
-  const handleWatchDemo = () => {
-    router.push('/demo');
-  }
-
-  const handleStartFreeTrial = () => {
-    router.push('/register');
-  }
-
-  const handleBookDemo = () => {
-    router.push('/demo');
-  }
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-gray-50 via-white to-blue-50">
@@ -128,7 +214,7 @@ export default function About() {
               Start Your Journey
             </motion.button>
             <motion.button 
-              onClick={handleWatchDemo}
+              onClick={handlePlayVideo}
               className="group border-2 border-gray-300 hover:border-blue-600 text-gray-700 hover:text-blue-600 px-8 py-4 rounded-2xl font-semibold transition-all duration-300 transform hover:scale-105 flex items-center gap-3 hover-lift"
               whileHover={{ scale: 1.05, y: -2 }}
               whileTap={{ scale: 0.95 }}
@@ -161,7 +247,7 @@ export default function About() {
               >
                 {students}+
               </motion.div>
-              <div className="text-lg font-semibold text-gray-900 mb-1">Students</div>
+              <div className="text-lg font-semibold text-gray-900 mb-1">Trainded Students</div>
               <p className="text-sm text-gray-600">Transforming lives through music</p>
             </motion.div>
             <motion.div 
@@ -178,8 +264,9 @@ export default function About() {
               >
                 {classes}+
               </motion.div>
-              <div className="text-lg font-semibold text-gray-900 mb-1">Live Classes</div>
-              <p className="text-sm text-gray-600">Interactive learning experiences</p>
+              <div className="text-lg font-semibold text-gray-900 mb-1">Years Of Experience</div>
+              <p className="text-sm text-gray-600">  Trusted experience shaping skilled and confident musicians.
+</p>
             </motion.div>
             <motion.div 
               className="text-center group p-4 rounded-2xl bg-gradient-to-br from-white to-gray-50 hover:shadow-lg transition-all duration-500 border border-gray-100 hover-lift"
@@ -195,8 +282,9 @@ export default function About() {
               >
                 {courses}+
               </motion.div>
-              <div className="text-lg font-semibold text-gray-900 mb-1">Expert Courses</div>
-              <p className="text-sm text-gray-600">Comprehensive learning paths</p>
+              <div className="text-lg font-semibold text-gray-900 mb-1">Professional Training For Instruments</div>
+              <p className="text-sm text-gray-600">  Learn instruments step by step with expert guidance and practical sessions.
+</p>
             </motion.div>
           </div>
         </div>
@@ -209,16 +297,25 @@ export default function About() {
             <div className="relative">
               <div className="relative rounded-3xl overflow-hidden shadow-2xl aspect-[3/2]">
                 <video
+                  ref={videoRef}
                   className="absolute inset-0 w-full h-full object-cover"
-                  autoPlay
-                  muted
+                  autoPlay={isVideoVisible}
+                  muted={false}
                   loop
                   playsInline
-                  preload="auto"
+                  controls
                 >
                   <source src="/images/acheivement/vedio.mp4" type="video/mp4" />
                 </video>
                 <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent"></div>
+                {!isVideoVisible && (
+                  <div className="absolute inset-0 flex items-center justify-center bg-black/20">
+                    <div className="text-white text-center">
+                      <FaPlay className="w-8 h-8 mx-auto mb-2 opacity-70" />
+                      <p className="text-sm">Scroll to play</p>
+                    </div>
+                  </div>
+                )}
               </div>
               {/* Floating elements */}
               {/* <div className="absolute -top-6 -right-6 bg-white p-4 rounded-2xl shadow-xl">
@@ -236,18 +333,16 @@ export default function About() {
 
             <div className="space-y-4">
               <h2 className="text-3xl md:text-4xl font-bold text-gray-900">
-                Our <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-purple-600">Story</span>
+                About <span className="text-transparent bg-clip-text bg-gradient-to-b from-yellow-500 via-orange-600 to-red-600">Muziik Katta</span>
               </h2>
               <p className="text-lg text-gray-600 leading-relaxed">
-                Muziik Katta was born from a simple belief: everyone deserves the joy of making music. 
-                We're revolutionizing music education by combining cutting-edge technology with 
-                time-tested teaching methods.
+                Muziik Katta is a dedicated music academy where passion meets professional training. Founded and led by Dhavval Mulay, an experienced and certified music educator, the academy offers structured and high-quality training in guitar, ukulele, keyboard, and vocals.
               </p>
               <p className="text-gray-600 leading-relaxed">
-                Our platform brings together the best of both worlds - the personal touch of 
-                expert instructors and the scalability of digital learning. Whether you're picking 
-                up an instrument for the first time or refining advanced techniques, we're here 
-                to guide your musical journey.
+                At Muziik Katta, students of all age groups are guided through a well-planned curriculum that focuses on strong fundamentals, practical skills, and performance confidence. With Dhavval Mulay's years of teaching and stage experience, students receive personalized attention and professional guidance to help them grow as confident musicians.
+              </p>
+              <p className="text-gray-600 leading-relaxed">
+                Whether you are a beginner or looking to refine your musical skills, Muziik Katta provides a supportive, creative, and disciplined learning environment where music truly comes alive. 🎶
               </p>
               
               <div className="grid grid-cols-2 gap-4 pt-4">
@@ -263,22 +358,21 @@ export default function About() {
                   <div className="text-2xl font-bold text-green-600">1-on-1</div>
                   <div className="text-gray-600">Mentorship</div>
                 </div>
-                <div className="text-center p-4 bg-white rounded-2xl shadow-lg">
-                  <div className="text-2xl font-bold text-orange-600">50+</div>
-                  <div className="text-gray-600">Countries</div>
-                </div>
               </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Features Section */}
+      {/* Why Muziik Katta Section */}
       <section className="py-16 bg-white font-oswald">
         <div className="max-w-7xl mx-auto px-4">
           <div className="text-center mb-12">
             <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
-              Why <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-purple-600">Muziik Katta</span>?
+              Why <span className="relative inline-block group">
+                <span className="text-transparent bg-clip-text bg-gradient-to-b from-yellow-500 via-orange-600 to-red-600 relative z-10">Muziik Katta</span>
+                <span className="absolute top-1/2 left-0 w-full h-0.5 bg-white -translate-y-1/2 opacity-70 animate-wavy"></span>
+              </span>?
             </h2>
             <p className="text-lg text-gray-600 max-w-2xl mx-auto">
               We've reimagined music education for the digital age with features designed 
@@ -286,9 +380,9 @@ export default function About() {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 place-items-center max-w-6xl mx-auto">
             {features.map((feature, index) => (
-              <div key={index} className="group relative">
+              <div key={index} className="group relative w-full max-w-sm">
                 <div className="absolute inset-0 bg-gradient-to-r from-blue-600 to-purple-600 rounded-3xl blur opacity-25 group-hover:opacity-75 transition duration-1000 group-hover:duration-200"></div>
                 <div className="relative bg-white p-6 rounded-3xl shadow-xl hover:shadow-2xl transition-all duration-300 h-full">
                   <div className={`inline-flex p-3 rounded-2xl bg-gradient-to-r ${feature.gradient} text-white mb-4`}>
@@ -325,16 +419,16 @@ export default function About() {
             Your journey to musical mastery starts here.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
-            <button 
+            {/* <button 
               onClick={handleStartFreeTrial}
               className="bg-yellow-400 text-gray-900 hover:bg-yellow-300 px-8 py-4 rounded-2xl font-semibold transition-all duration-300 transform hover:scale-105 shadow-lg hover:shadow-xl flex items-center gap-3 border-2 border-yellow-400"
             >
               <FaPlay className="w-4 h-4" />
               Start Free Trial
-            </button>
+            </button> */}
             <button 
               onClick={handleBookDemo}
-              className="bg-transparent text-white hover:bg-white/20 px-8 py-4 rounded-2xl font-semibold transition-all duration-300 transform hover:scale-105 flex items-center gap-3 border-2 border-white backdrop-blur-sm"
+              className="bg-yellow-400 text-white hover:bg-white/20 px-8 py-4 rounded-2xl font-semibold transition-all duration-300 transform hover:scale-105 flex items-center gap-3 border-2 border-white backdrop-blur-sm"
             >
               <FaHeadphones className="w-4 h-4" />
               Book Demo Class
@@ -342,6 +436,185 @@ export default function About() {
           </div>
         </div>
       </section>
+
+      {/* Book Demo Class Modal */}
+      <AnimatePresence>
+        {isBookDemoModalOpen && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            className="fixed inset-0 bg-black/70 backdrop-blur-md z-50 flex items-center justify-center p-4"
+            onClick={() => setIsBookDemoModalOpen(false)}
+          >
+            <motion.div
+              initial={{ scale: 0.9, opacity: 0 }}
+              animate={{ scale: 1, opacity: 1 }}
+              exit={{ scale: 0.9, opacity: 0 }}
+              transition={{ type: 'spring', stiffness: 300, damping: 30 }}
+              className="relative w-full max-w-xl bg-white rounded-3xl shadow-2xl overflow-hidden"
+              onClick={(e) => e.stopPropagation()}
+            >
+              <button
+                className="absolute top-4 right-4 z-10 bg-white/10 backdrop-blur-sm rounded-full p-3 text-gray-600 hover:bg-white/20 hover:text-gray-900 transition-all duration-300 border border-white/20"
+                onClick={() => setIsBookDemoModalOpen(false)}
+                aria-label="Close book demo modal"
+              >
+                <FaTimes className="w-5 h-5" />
+              </button>
+
+              <div className="p-6 sm:p-8 font-oswald">
+                <h3 className="text-2xl sm:text-3xl font-bold text-gray-900">
+                  Book <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-purple-600">Demo Class</span>
+                </h3>
+                <p className="text-gray-600 mt-2">
+                  Fill the details below and we’ll open WhatsApp with your request.
+                </p>
+
+                <form className="mt-6 space-y-4" onSubmit={handleSubmitBookDemo}>
+                  <div>
+                    <label className="block text-sm font-semibold text-gray-700 mb-2">Full Name</label>
+                    <input
+                      value={bookDemoFullName}
+                      onChange={(e) => setBookDemoFullName(e.target.value)}
+                      type="text"
+                      className="w-full rounded-2xl border border-gray-200 px-4 py-3 outline-none focus:ring-2 focus:ring-blue-600/30 focus:border-blue-600 transition text-black"
+                      placeholder="Enter your full name"
+                      autoComplete="name"
+                    />
+                  </div>
+
+                  <div>
+                    <label className="block text-sm font-semibold text-gray-700 mb-2">Mobile</label>
+                    <input
+                      value={bookDemoMobile}
+                      onChange={(e) => setBookDemoMobile(e.target.value)}
+                      type="tel"
+                      inputMode="numeric"
+                      className="w-full rounded-2xl border border-gray-200 px-4 py-3 outline-none focus:ring-2 focus:ring-blue-600/30 focus:border-blue-600 transition text-black"
+                      placeholder="Enter your mobile number"
+                      autoComplete="tel"
+                    />
+                  </div>
+
+                  <div>
+                    <label className="block text-sm font-semibold text-gray-700 mb-2">Instrument Type</label>
+                    <select
+                      value={bookDemoInstrument}
+                      onChange={(e) => setBookDemoInstrument(e.target.value)}
+                      className="w-full rounded-2xl border border-gray-200 px-4 py-3 outline-none focus:ring-2 focus:ring-blue-600/30 focus:border-blue-600 transition bg-white text-black"
+                    >
+                      <option value="">Select an option</option>
+                      <option value="Guitar">Guitar</option>
+                      <option value="Ukulele">Ukulele</option>
+                      <option value="Keyboard">Keyboard</option>
+                      <option value="Vocal Training">Vocal Training</option>
+                      <option value="Music Theory">Music Theory</option>
+                      <option value="Flute">Flute</option>
+                    </select>
+                  </div>
+
+                  {bookDemoError && (
+                    <div className="rounded-2xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
+                      {bookDemoError}
+                    </div>
+                  )}
+
+                  <div className="pt-2 flex flex-col sm:flex-row gap-3">
+                    <button
+                      type="submit"
+                      className="flex-1 bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 text-white px-6 py-3 rounded-2xl font-semibold transition-all duration-300 shadow-lg"
+                    >
+                      Submit on WhatsApp
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setIsBookDemoModalOpen(false)}
+                      className="flex-1 border-2 border-gray-300 hover:border-blue-600 text-gray-700 hover:text-blue-600 px-6 py-3 rounded-2xl font-semibold transition-all duration-300"
+                    >
+                      Cancel
+                    </button>
+                  </div>
+                </form>
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+
+      {/* Demo Video Modal */}
+      <AnimatePresence>
+        {isDemoModalOpen && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            className="fixed inset-0 bg-black/90 backdrop-blur-lg z-50 flex items-center justify-center p-4"
+            onClick={() => setIsDemoModalOpen(false)}
+          >
+            <motion.div
+              initial={{ scale: 0.8, opacity: 0 }}
+              animate={{ scale: 1, opacity: 1 }}
+              exit={{ scale: 0.8, opacity: 0 }}
+              transition={{ type: "spring", stiffness: 300, damping: 30 }}
+              className="relative max-w-5xl w-full bg-white rounded-3xl shadow-2xl overflow-hidden"
+              onClick={(e) => e.stopPropagation()}
+            >
+              {/* Close Button */}
+              <button
+                className="absolute top-4 right-4 z-10 bg-white/10 backdrop-blur-sm rounded-full p-3 text-gray-600 hover:bg-white/20 hover:text-gray-900 transition-all duration-300 border border-white/20"
+                onClick={() => setIsDemoModalOpen(false)}
+                aria-label="Close demo modal"
+              >
+                <FaTimes className="w-5 h-5" />
+              </button>
+
+              {/* Demo Video */}
+              <div className="relative aspect-video rounded-2xl overflow-hidden bg-gray-900">
+                <video
+                  className="w-full h-full object-cover"
+                  src="/images/acheivement/demo video.mp4"
+                  autoPlay
+                  muted={false}
+                  loop
+                  playsInline
+                  controls
+                />
+                
+                {/* Video Title Overlay */}
+                <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/80 to-transparent p-4">
+                  <h3 className="text-white font-bold text-lg">Muziik Katta Demo</h3>
+                  <p className="text-gray-300 text-sm mt-1">Experience our teaching approach</p>
+                </div>
+              </div>
+
+              {/* Modal Actions */}
+              <div className="mt-6 flex flex-col sm:flex-row gap-4 justify-center">
+                <motion.button
+                  whileHover={{ scale: 1.05 }}
+                  whileTap={{ scale: 0.95 }}
+                  className="bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 text-white px-6 py-3 rounded-xl font-semibold transition-all duration-300 flex items-center gap-2 shadow-lg"
+                  onClick={() => setIsDemoModalOpen(false)}
+                >
+                  <FaPlay className="w-4 h-4" />
+                  Start Learning Journey
+                </motion.button>
+                <motion.button
+                  whileHover={{ scale: 1.05 }}
+                  whileTap={{ scale: 0.95 }}
+                  className="border-2 border-gray-300 hover:border-blue-600 text-gray-700 hover:text-blue-600 px-6 py-3 rounded-xl font-semibold transition-all duration-300 flex items-center gap-2"
+                  onClick={() => router.push('/register')}
+                >
+                  <FaUsers className="w-4 h-4" />
+                  Join Classes
+                </motion.button>
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+
+      {/* End of Final CTA */}
     </div>
   )
 }

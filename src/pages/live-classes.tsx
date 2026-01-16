@@ -1,174 +1,53 @@
-
-
-// import { motion } from 'framer-motion'
-// import { FaMusic } from 'react-icons/fa'
-// import Image from 'next/image'
-
-// export default function LiveClasses() {
-//   return (
-//     <div className="py-12 bg-gradient-to-br from-gray-50 via-blue-50 to-purple-50 px-4">
-//       <div className="max-w-7xl mx-auto">
-//         {/* Header */}
-//         <motion.div 
-//           className="text-center mb-12"
-//           initial={{ opacity: 0, y: -20 }}
-//           animate={{ opacity: 1, y: 0 }}
-//           transition={{ duration: 0.6 }}
-//         >
-//           <motion.h1 
-//             className="text-4xl md:text-5xl font-bold bg-gradient-to-r from-gray-800 via-purple-600 to-blue-600 bg-clip-text text-transparent mb-4"
-//             initial={{ opacity: 0, y: 20 }}
-//             animate={{ opacity: 1, y: 0 }}
-//             transition={{ delay: 0.2, duration: 0.6 }}
-//           >
-//             Live Classes
-//           </motion.h1>
-//           <motion.p 
-//             className="text-lg text-gray-600 max-w-2xl mx-auto"
-//             initial={{ opacity: 0 }}
-//             animate={{ opacity: 1 }}
-//             transition={{ delay: 0.4, duration: 0.6 }}
-//           >
-//             Join upcoming live sessions and explore past classes.
-//           </motion.p>
-//         </motion.div>
-
-//         <div className="mt-8 grid grid-cols-1 md:grid-cols-3 gap-8">
-//           {/* Main Content - Video and Gallery */}
-//           <div className="md:col-span-2 bg-white/80 backdrop-blur-sm rounded-2xl p-6 shadow-lg border border-white/20">
-//             <h3 className="font-bold text-xl text-gray-800 mb-4">Live Session Preview</h3>
-//             <div className="aspect-video bg-black/5 border-2 border-gray-200 rounded-xl overflow-hidden shadow-inner">
-//               <iframe
-//                 className="w-full h-full rounded-lg"
-//                 src="https://www.youtube.com/embed/ScMzIvxBSi4"
-//                 title="Live Class Preview"
-//                 frameBorder="0"
-//                 allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-//                 allowFullScreen
-//               />
-//             </div>
-            
-//             <h3 className="font-bold text-xl text-gray-800 mt-8 mb-4">Class Gallery</h3>
-//             <div className="grid grid-cols-2 sm:grid-cols-3 gap-4">
-//               {[1,2,3,4,5,6].map(i => (
-//                 <motion.div 
-//                   key={i} 
-//                   className="relative h-28 rounded-xl overflow-hidden group bg-gradient-to-br from-gray-100 to-gray-200 border-2 border-gray-300 shadow-md"
-//                   whileHover={{ scale: 1.05, y: -5 }}
-//                   transition={{ duration: 0.3 }}
-//                 >
-//                   <div className="absolute inset-0 grid place-content-center text-gray-400 font-medium">Thumbnail {i}</div>
-//                   <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-all duration-300 grid place-content-center">
-//                     <div className="h-12 w-12 rounded-full bg-white text-black grid place-content-center shadow-lg transform group-hover:scale-110 transition-transform duration-300">
-//                       <span className="text-lg">▶</span>
-//                     </div>
-//                   </div>
-//                 </motion.div>
-//               ))}
-//             </div>
-//           </div>
-
-//           {/* Upcoming Classes Sidebar with Background Image */}
-//           <div className="relative rounded-2xl p-6 shadow-lg border border-white/20 overflow-hidden min-h-[500px]">
-//             {/* Full Width & Height Background Image */}
-//             <div className="absolute inset-0 w-full h-full">
-//               <Image 
-//                 src="/images/music3.png" 
-//                 alt="Music Background"
-//                 fill
-//                 className="object-cover w-full h-full"
-//               />
-//               {/* Overlay for better readability */}
-//               <div className="absolute inset-0 bg-black/30 backdrop-blur-[1px]" />
-//             </div>
-
-//             {/* Content */}
-//             <div className="relative z-20 h-full flex flex-col">
-//               <h3 className="font-bold text-xl text-white mb-6">Upcoming Classes</h3>
-//               <div className="space-y-4 mb-8 flex-grow">
-//                 {[
-//                   {title:'Strumming Mastery', date:'Sat 7 PM', color: 'from-black-800 '},
-//                   {title:'Ukulele Jam', date:'Sun 5 PM', color: 'from-black-800'}
-//                 ].map((c, i) => (
-//                   <motion.div 
-//                     key={i}
-//                     className="p-4 rounded-xl bg-white/20 backdrop-blur-sm border border-white/30 shadow-sm hover:shadow-md transition-all duration-300"
-//                     whileHover={{ scale: 1.02, x: 5 }}
-//                   >
-//                     <div className={`font-semibold bg-gradient-to-r ${c.color} bg-clip-text text-transparent`}>
-//                       {c.title}
-//                     </div>
-//                     <div className="text-white/90 text-sm mt-1">{c.date}</div>
-//                   </motion.div>
-//                 ))}
-//               </div>
-
-//               {/* Animated Music Icons */}
-//               <div className="flex justify-center space-x-6">
-//                 <motion.div
-//                   animate={{
-//                     y: [0, -10, 0],
-//                     rotate: [0, 5, -5, 0],
-//                   }}
-//                   transition={{
-//                     duration: 3,
-//                     repeat: Infinity,
-//                     ease: "easeInOut"
-//                   }}
-//                   className="text-white"
-//                 >
-//                   <FaMusic className="w-6 h-6" />
-//                 </motion.div>
-//                 <motion.div
-//                   animate={{
-//                     y: [0, -15, 0],
-//                     rotate: [0, -5, 5, 0],
-//                   }}
-//                   transition={{
-//                     duration: 2.5,
-//                     repeat: Infinity,
-//                     ease: "easeInOut",
-//                     delay: 0.5
-//                   }}
-//                   className="text-white"
-//                 >
-//                   <FaMusic className="w-6 h-6" />
-//                 </motion.div>
-//                 <motion.div
-//                   animate={{
-//                     y: [0, -8, 0],
-//                     rotate: [0, 8, -8, 0],
-//                   }}
-//                   transition={{
-//                     duration: 3.5,
-//                     repeat: Infinity,
-//                     ease: "easeInOut",
-//                     delay: 1
-//                   }}
-//                   className="text-white"
-//                 >
-//                   <FaMusic className="w-6 h-6" />
-//                 </motion.div>
-//               </div>
-//             </div>
-//           </div>
-//         </div>
-//       </div>
-//     </div>
-//   )
-// }
-
-
 import { motion } from 'framer-motion'
-import { FaMusic, FaPlay } from 'react-icons/fa'
+import { FaMusic, FaPlay, FaClock, FaCalendarAlt, FaPhone, FaEnvelope } from 'react-icons/fa'
 import Image from 'next/image'
+import { useState, useEffect, useRef } from 'react'
 
 export default function LiveClasses() {
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const [isVideoVisible, setIsVideoVisible] = useState(false);
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            setIsVideoVisible(true);
+            if (videoRef.current) {
+              videoRef.current.play().catch((error) => {
+                console.log('Autoplay was prevented:', error);
+              });
+            }
+          } else {
+            setIsVideoVisible(false);
+            if (videoRef.current) {
+              videoRef.current.pause();
+              videoRef.current.currentTime = 0;
+            }
+          }
+        });
+      },
+      {
+        threshold: 0.5, // Video is considered visible when 50% is in view
+      }
+    );
+
+    if (videoRef.current) {
+      observer.observe(videoRef.current);
+    }
+
+    return () => {
+      if (videoRef.current) {
+        observer.unobserve(videoRef.current);
+      }
+    };
+  }, []);
+
   const galleryImages = [
-    { id: 1, title: 'Guitar Masterclass', image: '/images/guitar-lesson.jpg' },
-    { id: 2, title: 'Piano Session', image: '/images/piano-lesson.jpg' },
-    { id: 3, title: 'Drum Workshop', image: '/images/drum-lesson.jpg' },
-    { id: 4, title: 'Violin Class', image: '/images/violin-lesson.jpg' },
+    { id: 1, title: 'Guitar Class', image: '/images/guitar-lesson.jpg' },
+    { id: 2, title: 'Keyboard Class', image: '/images/piano-lesson.jpg' },
+    { id: 3, title: 'Ukulele Class', image: '/images/drum-lesson.jpg' },
+    { id: 4, title: 'Flute Class', image: '/images/violin-lesson.jpg' },
     { id: 5, title: 'Vocal Training', image: '/images/vocal-lesson.jpg' },
     { id: 6, title: 'Music Theory', image: '/images/music-theory.jpg' }
   ]
@@ -189,7 +68,7 @@ export default function LiveClasses() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.2, duration: 0.6 }}
           >
-            Live Classes
+            Offline Classes
           </motion.h1>
           <motion.p 
             className="text-base text-gray-600 max-w-2xl mx-auto"
@@ -197,23 +76,32 @@ export default function LiveClasses() {
             animate={{ opacity: 1 }}
             transition={{ delay: 0.4, duration: 0.6 }}
           >
-            Join upcoming live sessions and explore past classes.
-          </motion.p>
+Join upcoming offline sessions and connect with the world through music.          </motion.p>
         </motion.div>
 
         <div className="mt-6 grid grid-cols-1 md:grid-cols-3 gap-6">
           {/* Main Content - Video and Gallery */}
           <div className="md:col-span-2 bg-white/80 backdrop-blur-sm rounded-xl p-4 shadow-lg border border-white/20">
-            <h3 className="font-bold text-lg text-gray-800 mb-3">Live Session Preview</h3>
-            <div className="aspect-video bg-black/5 border border-gray-200 rounded-lg overflow-hidden shadow-inner">
-              <iframe
-                className="w-full h-full rounded-md"
-                src="https://www.youtube.com/embed/ScMzIvxBSi4"
-                title="Live Class Preview"
-                frameBorder="0"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                allowFullScreen
+            <h3 className="font-bold text-lg text-gray-800 mb-3">Demo Session Preview</h3>
+            <div className="aspect-video bg-black/5 border border-gray-200 rounded-lg overflow-hidden shadow-inner relative">
+              <video
+                ref={videoRef}
+                className="w-full h-full rounded-md object-cover"
+                src="/images/acheivement/demo video.mp4"
+                autoPlay={isVideoVisible}
+                muted={false}
+                loop
+                playsInline
+                controls
               />
+              {!isVideoVisible && (
+                <div className="absolute inset-0 flex items-center justify-center bg-black/20">
+                  <div className="text-white text-center">
+                    <FaPlay className="w-8 h-8 mx-auto mb-2 opacity-70" />
+                    <p className="text-sm">Scroll to play</p>
+                  </div>
+                </div>
+              )}
             </div>
             
             <h3 className="font-bold text-lg text-gray-800 mt-6 mb-3">Class Gallery</h3>
@@ -263,72 +151,324 @@ export default function LiveClasses() {
 
             {/* Content */}
             <div className="relative z-20 h-full flex flex-col">
-              <h3 className="font-bold text-lg text-white mb-4">Upcoming Classes</h3>
-              <div className="space-y-3 mb-6 flex-grow">
-                {[
-                  {title:'Strumming Mastery', date:'Sat 7 PM', color: 'from-purple-300 to-pink-300'},
-                  {title:'Ukulele Jam', date:'Sun 5 PM', color: 'from-blue-300 to-cyan-300'}
-                ].map((c, i) => (
-                  <motion.div 
-                    key={i}
-                    className="p-3 rounded-lg bg-white/20 backdrop-blur-sm border border-white/30 shadow-sm hover:shadow transition-all duration-300"
-                    whileHover={{ scale: 1.01, x: 3 }}
-                  >
-                    <div className={`font-semibold text-sm bg-gradient-to-r ${c.color} bg-clip-text text-transparent`}>
-                      {c.title}
-                    </div>
-                    <div className="text-white/90 text-xs mt-1">{c.date}</div>
-                  </motion.div>
-                ))}
-              </div>
-
-              {/* Animated Music Icons */}
-              <div className="flex justify-center space-x-4">
-                <motion.div
+              {/* Animated Header */}
+              <motion.div 
+                className="text-center mb-6"
+                initial={{ opacity: 0, scale: 0.8 }}
+                animate={{ opacity: 1, scale: 1 }}
+                transition={{ delay: 0.1, duration: 0.6, type: "spring" }}
+              >
+                <motion.h3 
+                  className="font-bold text-2xl text-white mb-2"
                   animate={{
-                    y: [0, -8, 0],
-                    rotate: [0, 5, -5, 0],
+                    background: [
+                      "linear-gradient(to right, #fff, #e0e7ff)",
+                      "linear-gradient(to right, #e0e7ff, #c7d2fe)",
+                      "linear-gradient(to right, #c7d2fe, #fff)"
+                    ],
+                    backgroundClip: "text",
+                    WebkitBackgroundClip: "text",
+                    color: "transparent"
                   }}
                   transition={{
                     duration: 3,
                     repeat: Infinity,
                     ease: "easeInOut"
                   }}
-                  className="text-white"
                 >
-                  <FaMusic className="w-5 h-5" />
+                  Class Timings
+                </motion.h3>
+                <motion.div 
+                  className="w-16 h-1 bg-gradient-to-r from-purple-400 to-pink-400 mx-auto rounded-full"
+                  initial={{ width: 0 }}
+                  animate={{ width: "4rem" }}
+                  transition={{ delay: 0.3, duration: 0.8 }}
+                />
+              </motion.div>
+
+              <div className="space-y-4 mb-6 flex-grow">
+                {/* Monday - Saturday Card */}
+                <motion.div 
+                  className="p-4 rounded-xl bg-gradient-to-br from-white/30 via-white/20 to-white/10 backdrop-blur-md border border-white/40 shadow-xl hover:shadow-2xl transition-all duration-500 relative overflow-hidden"
+                  whileHover={{ scale: 1.03, y: -3 }}
+                  initial={{ opacity: 0, x: -50 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  transition={{ delay: 0.2, duration: 0.8, type: "spring" }}
+                >
+                  {/* Animated Background Pattern */}
+                  <div className="absolute inset-0 opacity-20">
+                    {[...Array(6)].map((_, i) => (
+                      <motion.div
+                        key={i}
+                        className="absolute w-2 h-2 bg-white rounded-full"
+                        style={{
+                          top: `${20 + (i * 15)}%`,
+                          left: `${10 + (i * 15)}%`,
+                        }}
+                        animate={{
+                          scale: [1, 1.5, 1],
+                          opacity: [0.3, 0.8, 0.3],
+                        }}
+                        transition={{
+                          duration: 2 + i * 0.3,
+                          repeat: Infinity,
+                          ease: "easeInOut",
+                          delay: i * 0.2
+                        }}
+                      />
+                    ))}
+                  </div>
+
+                  <div className="relative z-10">
+                    <div className="flex items-center justify-between mb-4">
+                      <motion.div 
+                        initial={{ opacity: 0, y: 20 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{ delay: 0.4, duration: 0.5 }}
+                      >
+                        <motion.div 
+                          className="text-xl font-bold text-white flex items-center gap-2"
+                          whileHover={{ x: 5 }}
+                        >
+                          <FaCalendarAlt className="text-green-300" />
+                          Monday - Saturday
+                        </motion.div>
+                        <div className="text-sm text-white/90 font-medium">Regular Classes</div>
+                      </motion.div>
+                      {/* <motion.div 
+                        className="w-12 h-12 rounded-full bg-gradient-to-r from-green-400 via-blue-500 to-purple-500 flex items-center justify-center shadow-lg"
+                        animate={{
+                          rotate: [0, 360],
+                        }}
+                        transition={{
+                          duration: 8,
+                          repeat: Infinity,
+                          ease: "linear"
+                        }}
+                        whileHover={{ scale: 1.1 }}
+                      >
+                        <span className="text-white font-bold text-lg">M</span>
+                      </motion.div> */}
+                    </div>
+                    
+                    <div className="space-y-3">
+                      <motion.div 
+                        className="flex items-center gap-3 bg-gradient-to-r from-yellow-400/20 to-orange-400/20 rounded-lg p-3 hover:from-yellow-400/30 hover:to-orange-400/30 transition-all duration-300 border border-yellow-400/30"
+                        whileHover={{ scale: 1.02, x: 5 }}
+                        initial={{ opacity: 0, x: -20 }}
+                        animate={{ opacity: 1, x: 0 }}
+                        transition={{ delay: 0.5, duration: 0.5 }}
+                      >
+                        <motion.div 
+                          className="w-3 h-3 rounded-full bg-gradient-to-r from-yellow-400 to-orange-400 shadow-lg"
+                          animate={{
+                            scale: [1, 1.3, 1],
+                            boxShadow: [
+                              "0 0 0 0 rgba(251, 191, 36, 0.7)",
+                              "0 0 0 10px rgba(251, 191, 36, 0)",
+                              "0 0 0 0 rgba(251, 191, 36, 0.7)"
+                            ]
+                          }}
+                          transition={{
+                            duration: 2,
+                            repeat: Infinity,
+                            ease: "easeInOut"
+                          }}
+                        />
+                        <div className="flex items-center gap-2">
+                          <FaClock className="text-yellow-300 text-sm" />
+                          <span className="text-white font-bold text-base">11:00 AM - 1:00 PM</span>
+                        </div>
+                      </motion.div>
+                      
+                      <motion.div 
+                        className="flex items-center gap-3 bg-gradient-to-r from-orange-400/20 to-red-400/20 rounded-lg p-3 hover:from-orange-400/30 hover:to-red-400/30 transition-all duration-300 border border-orange-400/30"
+                        whileHover={{ scale: 1.02, x: 5 }}
+                        initial={{ opacity: 0, x: -20 }}
+                        animate={{ opacity: 1, x: 0 }}
+                        transition={{ delay: 0.6, duration: 0.5 }}
+                      >
+                        <motion.div 
+                          className="w-3 h-3 rounded-full bg-gradient-to-r from-orange-400 to-red-400 shadow-lg"
+                          animate={{
+                            scale: [1, 1.3, 1],
+                            boxShadow: [
+                              "0 0 0 0 rgba(251, 146, 60, 0.7)",
+                              "0 0 0 10px rgba(251, 146, 60, 0)",
+                              "0 0 0 0 rgba(251, 146, 60, 0.7)"
+                            ]
+                          }}
+                          transition={{
+                            duration: 2,
+                            repeat: Infinity,
+                            ease: "easeInOut",
+                            delay: 1
+                          }}
+                        />
+                        <div className="flex items-center gap-2">
+                          <FaClock className="text-orange-300 text-sm" />
+                          <span className="text-white font-bold text-base">4:00 PM - 9:00 PM</span>
+                        </div>
+                      </motion.div>
+                    </div>
+                  </div>
                 </motion.div>
-                <motion.div
-                  animate={{
-                    y: [0, -12, 0],
-                    rotate: [0, -5, 5, 0],
-                  }}
-                  transition={{
-                    duration: 2.5,
-                    repeat: Infinity,
-                    ease: "easeInOut",
-                    delay: 0.5
-                  }}
-                  className="text-white"
+
+                {/* Sunday Card */}
+                <motion.div 
+                  className="p-4 rounded-xl bg-gradient-to-br from-red-500/30 via-pink-500/20 to-purple-500/20 backdrop-blur-md border border-red-400/40 shadow-xl hover:shadow-2xl transition-all duration-500 relative overflow-hidden"
+                  whileHover={{ scale: 1.03, y: -3 }}
+                  initial={{ opacity: 0, x: 50 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  transition={{ delay: 0.4, duration: 0.8, type: "spring" }}
                 >
-                  <FaMusic className="w-5 h-5" />
-                </motion.div>
-                <motion.div
-                  animate={{
-                    y: [0, -6, 0],
-                    rotate: [0, 8, -8, 0],
-                  }}
-                  transition={{
-                    duration: 3.5,
-                    repeat: Infinity,
-                    ease: "easeInOut",
-                    delay: 1
-                  }}
-                  className="text-white"
-                >
-                  <FaMusic className="w-5 h-5" />
+                  {/* Animated Cross Pattern */}
+                  <div className="absolute inset-0 opacity-10">
+                    <motion.div
+                      className="absolute inset-0 flex items-center justify-center"
+                      animate={{
+                        rotate: [0, 45, 0],
+                      }}
+                      transition={{
+                        duration: 4,
+                        repeat: Infinity,
+                        ease: "easeInOut"
+                      }}
+                    >
+                      <div className="w-20 h-1 bg-red-400"></div>
+                    </motion.div>
+                    <motion.div
+                      className="absolute inset-0 flex items-center justify-center"
+                      animate={{
+                        rotate: [90, 135, 90],
+                      }}
+                      transition={{
+                        duration: 4,
+                        repeat: Infinity,
+                        ease: "easeInOut"
+                      }}
+                    >
+                      <div className="w-20 h-1 bg-red-400"></div>
+                    </motion.div>
+                  </div>
+
+                  <div className="relative z-10">
+                    <div className="flex items-center justify-between">
+                      <motion.div 
+                        initial={{ opacity: 0, y: 20 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{ delay: 0.6, duration: 0.5 }}
+                      >
+                        <motion.div 
+                          className="text-xl font-bold text-white flex items-center gap-2"
+                          whileHover={{ x: 5 }}
+                        >
+                          <FaCalendarAlt className="text-red-300" />
+                          Sunday
+                        </motion.div>
+                        <div className="text-sm text-white/90 font-medium">Weekly Off</div>
+                      </motion.div>
+                      {/* <motion.div 
+                        className="w-12 h-12 rounded-full bg-gradient-to-r from-red-500 via-pink-500 to-purple-500 flex items-center justify-center shadow-lg"
+                        animate={{
+                          scale: [1, 1.1, 1],
+                        }}
+                        transition={{
+                          duration: 2,
+                          repeat: Infinity,
+                          ease: "easeInOut"
+                        }}
+                        whileHover={{ scale: 1.2 }}
+                      >
+                        <span className="text-white font-bold text-lg">S</span>
+                      </motion.div> */}
+                    </div>
+                    <div className="mt-4">
+                      <motion.div 
+                        className="inline-block px-6 py-3 bg-gradient-to-r from-red-500 via-pink-500 to-purple-500 rounded-full shadow-lg"
+                        whileHover={{ 
+                          scale: 1.05,
+                          boxShadow: "0 10px 25px rgba(239, 68, 68, 0.4)"
+                        }}
+                        whileTap={{ scale: 0.95 }}
+                        animate={{
+                          background: [
+                            "linear-gradient(to right, #ef4444, #ec4899)",
+                            "linear-gradient(to right, #ec4899, #a855f7)",
+                            "linear-gradient(to right, #a855f7, #ef4444)"
+                          ]
+                        }}
+                        transition={{
+                          duration: 4,
+                          repeat: Infinity,
+                          ease: "easeInOut"
+                        }}
+                      >
+                        <span className="text-white font-bold text-base flex items-center gap-2">
+                          <motion.div
+                            animate={{
+                              rotate: [0, 10, -10, 0],
+                            }}
+                            transition={{
+                              duration: 1,
+                              repeat: Infinity,
+                              ease: "easeInOut"
+                            }}
+                          >
+                            ×
+                          </motion.div>
+                          CLOSED
+                        </span>
+                      </motion.div>
+                    </div>
+                  </div>
                 </motion.div>
               </div>
+
+              {/* Contact Section */}
+              {/* <motion.div 
+                className="mt-auto space-y-3"
+                initial={{ opacity: 0, y: 30 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.8, duration: 0.6 }}
+              >
+                <motion.button
+                  className="w-full py-4 bg-gradient-to-r from-purple-600 via-blue-600 to-purple-600 text-white font-bold rounded-xl shadow-lg hover:shadow-2xl transition-all duration-300 relative overflow-hidden group"
+                  whileHover={{ scale: 1.02 }}
+                  whileTap={{ scale: 0.98 }}
+                >
+                  <motion.div 
+                    className="absolute inset-0 bg-gradient-to-r from-purple-400 to-blue-400 opacity-0 group-hover:opacity-100 transition-opacity duration-300"
+                    initial={{ x: "-100%" }}
+                    whileHover={{ x: "0%" }}
+                    transition={{ duration: 0.5 }}
+                  />
+                  <span className="relative z-10 flex items-center justify-center gap-2">
+                    <FaPhone className="text-lg" />
+                    Contact for Details
+                  </span>
+                </motion.button>
+                
+                <motion.div 
+                  className="flex justify-center gap-4"
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  transition={{ delay: 1, duration: 0.5 }}
+                >
+                  <motion.div
+                    whileHover={{ scale: 1.2, rotate: 15 }}
+                    transition={{ duration: 0.2 }}
+                  >
+                    <FaEnvelope className="text-white/80 text-lg cursor-pointer" />
+                  </motion.div>
+                  <motion.div
+                    whileHover={{ scale: 1.2, rotate: -15 }}
+                    transition={{ duration: 0.2 }}
+                  >
+                    <FaPhone className="text-white/80 text-lg cursor-pointer" />
+                  </motion.div>
+                </motion.div>
+              </motion.div> */}
             </div>
           </div>
         </div>

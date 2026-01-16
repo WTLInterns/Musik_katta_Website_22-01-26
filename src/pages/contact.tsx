@@ -219,7 +219,7 @@ export default function Contact() {
                     icon: FaWhatsapp,
                     title: "WhatsApp Chat",
                     description: "Quick responses",
-                    detail: "+91 12345 67890",
+                    detail: "+91 9712926885",
                     color: "from-green-500 to-emerald-600",
                     link: waLink
                   },
@@ -235,17 +235,17 @@ export default function Contact() {
                     icon: FaPhone,
                     title: "Call Us",
                     description: "Direct conversation",
-                    detail: "+91 98765 43210",
+                    detail: "+91 9712926885",
                     color: "from-purple-500 to-pink-600",
                     link: "tel:+919876543210"
                   },
                   {
                     icon: FaMapMarkerAlt,
-                    title: "Visit Studio",
+                    title: "Muziik katta Google profile",
                     description: "In-person sessions",
-                    detail: "Mumbai, India",
+                    detail: "Pune, India",
                     color: "from-orange-500 to-red-600",
-                    link: "#"
+                    link: "https://share.google/62pxZRnEEOjP9zKI9"
                   }
                 ].map((item, index) => (
                   <motion.a
@@ -278,13 +278,17 @@ export default function Contact() {
                 ))}
               </div>
 
-              {/* Image below Visit Studio */}
-              <div className="relative w-full h-40 rounded-lg overflow-hidden">
-                <Image 
-                  src="/images/music2.jpg" 
-                  alt="Music Studio"
-                  fill
-                  className="object-cover rounded-lg"
+              {/* Google Maps below Visit Studio */}
+              <div className="relative w-full h-64 rounded-lg overflow-hidden shadow-lg">
+                <iframe 
+                  src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1891.1500946410624!2d73.94112333846192!3d18.560500338339768!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bc2c38689d82965%3A0xd2b2c0a4b99d9861!2sMuziik%20Katta!5e0!3m2!1sen!2sin!4v1768365277774!5m2!1sen!2sin" 
+                  width="100%" 
+                  height="100%" 
+                  style={{ border: 0 }} 
+                  allowFullScreen 
+                  loading="lazy" 
+                  referrerPolicy="no-referrer-when-downgrade"
+                  className="rounded-lg"
                 />
               </div>
             </motion.div>

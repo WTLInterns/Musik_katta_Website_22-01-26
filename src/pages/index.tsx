@@ -1,24 +1,178 @@
 import Link from 'next/link'
-import { useEffect, useState } from 'react'
-import { motion } from 'framer-motion'
+import { useEffect, useState, useRef, useContext, createContext } from 'react'
+import { motion, AnimatePresence } from 'framer-motion'
 
 import About from './about'
 import CoursesPage from './courses'
 import LiveClasses from './live-classes'
 import Contact from './contact'
 import Image from 'next/image'
-import { FaMusic, FaPhone, FaEnvelope, FaMapMarkerAlt, FaFacebook, FaTwitter, FaInstagram, FaYoutube, FaLinkedin, FaClock, FaGraduationCap, FaUsers, FaAward, FaHeart, FaStar, FaWhatsapp } from 'react-icons/fa'
+import { FaMusic, FaPhone, FaEnvelope, FaMapMarkerAlt, FaFacebook, FaTwitter, FaInstagram, FaYoutube, FaLinkedin, FaClock, FaGraduationCap, FaUsers, FaAward, FaHeart, FaStar, FaWhatsapp, FaPlay } from 'react-icons/fa'
+
+// Video context for managing sequential playback
+const VideoContext = createContext<{
+  currentPlayingIndex: number | null
+  setCurrentPlayingIndex: (index: number | null) => void
+}>({
+  currentPlayingIndex: null,
+  setCurrentPlayingIndex: () => {}
+})
+
+// Student Video Player Component
+function StudentVideoPlayer({ src, title, index, totalVideos }: { 
+  src: string; 
+  title: string; 
+  index: number; 
+  totalVideos: number;
+}) {
+  const videoRef = useRef<HTMLVideoElement>(null)
+  const [isVisible, setIsVisible] = useState(false)
+  const [isPlaying, setIsPlaying] = useState(false)
+  const { currentPlayingIndex, setCurrentPlayingIndex } = useContext(VideoContext)
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          const wasVisible = isVisible
+          setIsVisible(entry.isIntersecting)
+          
+          // When this video becomes visible and no video is playing, start this one
+          if (entry.isIntersecting && !wasVisible && currentPlayingIndex === null) {
+            console.log(`Video ${index} became visible, starting playback`)
+            setCurrentPlayingIndex(index)
+          }
+        })
+      },
+      { threshold: 0.5 }
+    )
+
+    if (videoRef.current) {
+      observer.observe(videoRef.current)
+    }
+
+    return () => {
+      if (videoRef.current) {
+        observer.unobserve(videoRef.current)
+      }
+    }
+  }, [isVisible, currentPlayingIndex, index, setCurrentPlayingIndex])
+
+  useEffect(() => {
+    if (videoRef.current) {
+      if (currentPlayingIndex === index && isVisible) {
+        // This video should be playing
+        console.log(`Playing video ${index}`)
+        videoRef.current.play().catch(error => {
+          console.log('Autoplay was prevented:', error)
+        })
+        setIsPlaying(true)
+      } else {
+        // This video should not be playing
+        console.log(`Pausing video ${index}`)
+        videoRef.current.pause()
+        videoRef.current.currentTime = 0
+        setIsPlaying(false)
+      }
+    }
+  }, [currentPlayingIndex, index, isVisible])
+
+  const handlePlay = () => {
+    if (videoRef.current) {
+      if (currentPlayingIndex === index) {
+        // Stop this video
+        videoRef.current.pause()
+        setCurrentPlayingIndex(null)
+        setIsPlaying(false)
+      } else {
+        // Play this video, stop others
+        setCurrentPlayingIndex(index)
+        setIsPlaying(true)
+      }
+    }
+  }
+
+  return (
+    <motion.div 
+      className="relative group cursor-pointer"
+      initial={{ opacity: 0, y: 30 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true }}
+      transition={{ duration: 0.6, delay: index * 0.1 }}
+      whileHover={{ scale: 1.02 }}
+      onClick={handlePlay}
+    >
+      <div className="relative aspect-[16/10] rounded-2xl overflow-hidden shadow-lg bg-gray-900">
+        <video
+          ref={videoRef}
+          className="w-full h-full object-cover"
+          src={src}
+          muted={false}
+          loop
+          playsInline
+          preload="metadata"
+        />
+        
+        {/* Overlay when not playing */}
+        <AnimatePresence>
+          {!isPlaying && (
+            <motion.div 
+              className="absolute inset-0 bg-black/60 flex items-center justify-center"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.3 }}
+            >
+              <div className="text-center text-white">
+                <motion.div
+                  animate={{ scale: [1, 1.1, 1] }}
+                  transition={{ duration: 2, repeat: Infinity }}
+                  className="w-12 h-12 rounded-full bg-white/20 backdrop-blur-sm flex items-center justify-center mx-auto mb-2"
+                >
+                  <FaPlay className="w-5 h-5 ml-1" />
+                </motion.div>
+                <p className="text-xs font-medium opacity-80">Click to play</p>
+              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
+
+        {/* Playing indicator */}
+        {isPlaying && (
+          <motion.div 
+            className="absolute top-2 right-2 bg-green-500 text-white text-xs px-2 py-1 rounded-full flex items-center gap-1"
+            initial={{ scale: 0 }}
+            animate={{ scale: 1 }}
+            transition={{ type: "spring", stiffness: 500 }}
+          >
+            <div className="w-1.5 h-1.5 bg-white rounded-full animate-pulse" />
+            Playing
+          </motion.div>
+        )}
+
+        {/* Title overlay */}
+        <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/80 to-transparent p-3">
+          <h3 className="text-white font-semibold text-sm">{title}</h3>
+        </div>
+      </div>
+    </motion.div>
+  )
+}
 
 export default function Home() {
+  const [modalOpen, setModalOpen] = useState(false);
+  const [selectedImageIndex, setSelectedImageIndex] = useState<number | null>(null);
+  const [currentPlayingIndex, setCurrentPlayingIndex] = useState<number | null>(null);
+  
   const achievementImages = [
-    '/images/acheivement/images1.jpeg',
-    '/images/acheivement/images2.jpeg',
-    '/images/acheivement/images3.jpeg',
-    '/images/acheivement/images4.jpeg',
-    '/images/acheivement/images5.jpeg',
-    '/images/acheivement/images6.jpeg',
-    '/images/acheivement/images7.jpeg',
-    '/images/acheivement/images8.jpeg',
+    { name: 'Parth', image: '/images/acheivement/images1.jpeg' },
+    { name: 'Aroosh', image: '/images/acheivement/images2.jpeg' },
+    { name: 'Nimit', image: '/images/acheivement/images3.jpeg' },
+    { name: 'Kiana', image: '/images/acheivement/images4.jpeg' },
+    { name: 'Saathvik', image: '/images/acheivement/images5.jpeg' },
+    { name: 'Harishith', image: '/images/acheivement/images6.jpeg' },
+    { name: 'Sharanya', image: '/images/acheivement/images7.jpeg' },
+    { name: 'Sunil', image: '/images/acheivement/images8.jpeg' },
   ]
 
   const testimonials = [
@@ -52,6 +206,82 @@ export default function Home() {
       content:
         "We are very happy with our daughter's piano learning experience at Muziik Katta, Kharadi. Dhawal Mulay Sir teaches with great patience and ensures each concept is understood clearly. He maintains a perfect balance of discipline and encouragement during class. Our daughter looks forward to every session and has developed a genuine interest in music. Thank you for nurturing her talent so well!",
     },
+    {
+      name:'Sagar Jadhav',
+      role:'Guitar Student',
+      content:'We live near Kharadi and I was looking kid’s music classes in Kharadi for my 6 year girl. She is very shy but after joining Muziik Katta, she become confident and learn ukulele fast. I really thank to teacher who is very kind. Other kids learn keyboard and flute also. This is very best music classes in Kharadi with very neat class. Even I’m planning to join guitar classes near me soon. It’s best place for both kids and parents to learn music'
+    },
+    {
+      name:'MAHESH X!',
+      role:'',
+      content:'Im really glad to give a feedback for Muziik Katta. Its a very nice experience for me as I learning to play guitar. Dhaval Sir is very polite and He is really expert in musical instruments like Guitar, Keyboard, Yuko leli and Flute. So I will surely recommend them who interested to learn the musical instruments. 5 Stars from me'
+    },
+    {
+      name:'Kiran Marsale',
+      role:'',
+      content:'No doubt...Sir is having very large experience and expertise in instruments playing and teaching. For Guitar there is a very well organised course on Udemy as well for beginners. Along with this he is very Kind and Supportive!!'
+    },
+    {
+      name:'Payas Pawar',
+      role:'',
+      content:'An excellent music class with passionate instructors and a warm, encouraging atmosphere. Whether you’re just starting out or looking to take your skills to the next level, this class has something for everyone. Flexible scheduling, personalised instruction, and great attention to detail make it a standout choice'
+    },
+    {
+      name:'Rishabh Richhariya',
+      role:'',
+      content:'I’ve thoroughly enjoyed the guitar music class and want to express my appreciation for the overall experience. The structure of the lessons has been well-paced, balancing technical skill-building with creativity. Whether it’s learning chords, fingerstyle techniques, or music theory, each topic is presented clearly and in a way that builds confidence.'
+    },
+    {
+      name:'vedant Dharme',
+      role:'',
+      content:'The guitar practice sessions at Muziik Katta are exceptionally beneficial! They work on enhancing techniques, developing finger motions, and generating self confidence. The interactive method keeps students interested even when learning new skills. Those sessions are perfect for beginners and experienced players attempting to hone their skills!'
+    },
+    {
+      name:'Janhavi Kedare',
+      role:'',
+      content:'Muziik Katta is the best music school in Kharadi! Their guitar classes near me are top-notch, and the instructors are incredibly patient and skilled. Highly recommend for anyone seeking quality music education in the area. thanks dhawal sir. Best music school.'
+    },
+    {
+      name:'Srinath',
+      role:'',
+      content:'Dhaval is a great teacher. I\'m able to gain confidence while learning the guitar and hoping that I\'ll be able to play full songs one day.'
+    },
+    {
+      name:'Rajashri Dandge',
+      role:'',
+      content:'Muziik Katta is the precise place for new guitarists! The step-by-step guidance makes learning easy, even for people with no experience. The instructors consciousness on basics like strumming, chords, and rhythm earlier than transferring to superior techniques. The amusing and interactive method continues. Extraordinarily endorsed for beginners.'
+    },
+    {
+      name:'Vishakha Suryawanshi',
+      role:'',
+      content:'Enrolled my daughter in kids music classes in Kharadi at Muziik Katta. The friendly atmosphere and skilled teachers have boosted her confidence and musical abilities. Highly recommended for young learners and all age.'
+    },
+    {
+      name:'Pranay Ghanwat',
+      role:'',
+      content:'Muziik Katta stands proud as one of the top music classes in Pune! The teachers are enormously experienced, and the curriculum is designed for all ability ranges. The ecosystem is motivating, making it an awesome vicinity to examine. Whether you\'re into guitar, keyboard, or vocals, this school offers exceptional schooling.'
+    },
+    {
+      name:'Saransh Kathal',
+      role:'',
+      content:'One of the best teacher you can ever find, always compassionate and immensely talented, hats off and bow to the best music \'guru\' I have ever had in my life.'
+    },
+    {
+      name:'Akash Subbannavar',
+      role:'',
+      content:'Looking for music classes near you? Muziik Katta in Kharadi offers a wide range of instruments and experienced teachers. Thanks sir. My child loves the engaging environment and has shown great progress.'
+    },
+    {
+      name:'Kedar Gadilkar',
+      role:'',
+      content:'Dhaval sir, is very kind, supportive and very dedicated with respect to the teaching skils and support to students. I am very satisfied with my daughter\'s over all progress in Guitar 🎸 Thanks sir.'
+    },
+    {
+      name:'namra sagri',
+      role:'',
+      content:'I\'m currently taking guitar lessons with Dhaval Sir, and it\'s been an amazing experience. The lessons are clear, engaging, and tailored to my learning style. Sir is patient, encouraging, and really knows how to explain concepts in a way that\'s easy to understand. I\'ve already noticed improvements in my playing and look forward to each class!'
+    },
+
   ]
 
   // const [testimonialIndex, setTestimonialIndex] = useState(0)
@@ -143,7 +373,7 @@ export default function Home() {
             >
               <span className="text-white font-extrabold">Feel the Music.</span>{' '}
               <span className="text-white font-extrabold">Learn the Art.</span>{' '}
-              <span className="text-red-500 font-black">Join Muziik Katta.</span>
+              <span className="bg-gradient-to-b from-yellow-500 via-orange-600 to-red-600 bg-clip-text text-transparent font-black">Join Muziik Katta.</span>
             </motion.h1>
             
             <motion.p
@@ -152,7 +382,7 @@ export default function Home() {
               transition={{ delay: 0.2 }}
               className="text-lg md:text-xl text-gray-200 mb-8 leading-relaxed max-w-xl font-oswald font-medium tracking-wide"
             >
-              Premium courses and live classes with a modern, performance-first curriculum.
+              Premium courses and OffLine Classes with a modern, performance-first curriculum.
             </motion.p>
             
             <motion.div
@@ -171,7 +401,7 @@ export default function Home() {
                 href="#live" 
                 className="bg-transparent border-2 border-white text-white hover:bg-white/10 px-8 py-3 rounded-lg font-oswald font-bold text-lg transition-all duration-300 transform hover:scale-105 text-center tracking-wide uppercase"
               >
-                Join Live Classes
+                Join OffLine Classes
               </Link> */}
             </motion.div>
 
@@ -353,20 +583,24 @@ export default function Home() {
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 font-oswald">
-            {achievementImages.map((src, index) => (
+            {achievementImages.map((achievement, index) => (
               <motion.div
-                key={src}
+                key={achievement.name}
                 className="relative group cursor-pointer"
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.4, delay: index * 0.05 }}
                 whileHover={{ y: -8 }}
+                onClick={() => {
+                  setSelectedImageIndex(index);
+                  setModalOpen(true);
+                }}
               >
                 <div className="relative w-full h-60 md:h-72 rounded-3xl overflow-hidden shadow-md group-hover:shadow-2xl transition-shadow duration-300">
                   <Image
-                    src={src}
-                    alt={`Student achievement ${index + 1}`}
+                    src={achievement.image}
+                    alt={achievement.name}
                     fill
                     className="object-cover transition-transform duration-500 group-hover:scale-110"
                   />
@@ -379,7 +613,7 @@ export default function Home() {
                         Student Achievement
                       </p>
                       <p className="text-sm md:text-base font-bold leading-tight">
-                        Spotlight #{index + 1}
+                        {achievement.name}
                       </p>
                     </div>
                     <div className="flex items-center gap-1 bg-white/10 px-2 py-1 rounded-full text-[10px] md:text-xs backdrop-blur-sm border border-white/20">
@@ -391,10 +625,92 @@ export default function Home() {
               </motion.div>
             ))}
           </div>
+
+          {/* Modal for displaying larger images */}
+          {modalOpen && selectedImageIndex !== null && (
+            <div 
+              className="fixed inset-0 bg-black/90 backdrop-blur-lg z-50 flex items-center justify-center p-4"
+              onClick={() => setModalOpen(false)}
+            >
+              <div 
+                className="relative max-w-4xl max-h-[90vh] w-full"
+                onClick={(e) => e.stopPropagation()}
+              >
+                <button
+                  className="absolute top-4 right-4 text-white bg-black/50 rounded-full p-2 z-10 hover:bg-black/70 transition-colors"
+                  onClick={() => setModalOpen(false)}
+                  aria-label="Close modal"
+                >
+                  <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
+                  </svg>
+                </button>
+                
+                <div className="flex justify-center">
+                  <Image
+                    src={achievementImages[selectedImageIndex]}
+                    alt={`Student achievement ${selectedImageIndex + 1}`}
+                    width={800}
+                    height={600}
+                    className="object-contain max-h-[80vh]"
+                    onClick={(e) => e.stopPropagation()}
+                  />
+                </div>
+              </div>
+            </div>
+          )}
         </div>
       </section>
 
-      {/* Live Classes Section - Full Width */}
+      <section>
+        
+      </section>
+
+      <VideoContext.Provider value={{ currentPlayingIndex, setCurrentPlayingIndex }}>
+        <section className="py-16 bg-gradient-to-br from-gray-50 to-white font-oswald">
+          <div className="max-w-7xl mx-auto px-4">
+            <div className="text-center mb-12">
+              <motion.h2 
+                className="text-3xl md:text-4xl font-bold text-gray-900 mb-4"
+                initial={{ opacity: 0, y: 30 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.6 }}
+              >
+                Student <span className="text-transparent bg-clip-text bg-gradient-to-r from-purple-600 to-pink-600">Performances</span>
+              </motion.h2>
+              <motion.p 
+                className="text-lg text-gray-600 max-w-2xl mx-auto"
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.6, delay: 0.2 }}
+              >
+                Watch our talented students showcase their musical journey and achievements
+              </motion.p>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+              {[
+                { id: 1, src: '/images/acheivement/studentvideo1.mp4', title: 'Guitar Performance' },
+                { id: 2, src: '/images/acheivement/studentvideo2.mp4', title: 'Vocal Performance' },
+                { id: 3, src: '/images/acheivement/studentvideo3.mp4', title: 'Keyboard Performance' },
+                { id: 4, src: '/images/acheivement/studentvideo4.mp4', title: 'Ensemble Performance' }
+              ].map((video, index) => (
+                <StudentVideoPlayer 
+                  key={video.id}
+                  src={video.src}
+                  title={video.title}
+                  index={index}
+                  totalVideos={4}
+                />
+              ))}
+            </div>
+          </div>
+        </section>
+      </VideoContext.Provider>
+
+      {/* OffLine Classes Section - Full Width */}
       <section id="live" className="anchor-section w-full font-oswald">
         <LiveClasses />
       </section>
@@ -540,11 +856,11 @@ export default function Home() {
       <section className="w-full bg-white py-9">
   <div className="max-w-7xl mx-auto px-4">
     <div className="mb-10 text-center">
-      <p className="text-xs md:text-sm font-oswald font-semibold uppercase tracking-[0.25em] text-gray-500 mb-1">
+      {/* <p className="text-xs md:text-sm font-oswald font-semibold uppercase tracking-[0.25em] text-gray-500 mb-1">
         Voices of Muziik Katta
-      </p>
+      </p> */}
       <h2 className="text-2xl md:text-3xl font-oswald font-black text-gray-900 mb-2">
-        EXCELLENT
+        Google Reviews
       </h2>
       <div className="flex items-center justify-center gap-1 mb-1">
         {Array.from({ length: 5 }).map((_, i) => (
@@ -552,9 +868,9 @@ export default function Home() {
         ))}
       </div>
       <p className="text-xs md:text-sm font-oswald text-gray-600 mb-2">
-        Based on 158 reviews
+        Based on 161 reviews
       </p>
-      <p className="text-sm md:text-base font-oswald font-semibold tracking-wide">
+      <p className="text-lg md:text-xl font-oswald font-semibold tracking-wide">
         <span className="text-[#4285F4]">G</span>
         <span className="text-[#EA4335]">o</span>
         <span className="text-[#FBBC05]">o</span>
@@ -867,7 +1183,7 @@ export default function Home() {
               <FaMusic className="text-white text-3xl" />
             </motion.div>
             <h2 className="text-3xl md:text-4xl font-oswald font-black mb-4 tracking-wide">
-              <span className="bg-gradient-to-r from-red-500 via-purple-600 to-pink-600 bg-clip-text text-transparent animate-pulse">
+              <span className="bg-gradient-to-b from-yellow-500 via-orange-600 to-red-600 bg-clip-text text-transparent">
                 Muziik Katta
               </span>
             </h2>
@@ -903,7 +1219,7 @@ export default function Home() {
                 >
                   <FaUsers className="text-blue-500" />
                   <div>
-                    <div className="font-bold text-lg text-gray-800">1,250+</div>
+                    <div className="font-bold text-lg text-gray-800">5000+</div>
                     <div className="text-gray-600 text-sm">Happy Students</div>
                   </div>
                 </motion.div>
@@ -913,8 +1229,8 @@ export default function Home() {
                 >
                   <FaGraduationCap className="text-green-500" />
                   <div>
-                    <div className="font-bold text-lg text-gray-800">15+</div>
-                    <div className="text-gray-600 text-sm">Expert Courses</div>
+                    <div className="font-bold text-lg text-gray-800">25+</div>
+                    <div className="text-gray-600 text-sm">Available Instruments</div>
                   </div>
                 </motion.div>
                 <motion.div 
@@ -948,9 +1264,9 @@ export default function Home() {
                   { name: 'Home', href: '#home' },
                   { name: 'About Us', href: '#about' },
                   { name: 'Courses', href: '#courses' },
-                  // { name: 'Live Classes', href: '#live' },
+                  // { name: 'OffLine Classes', href: '#live' },
                   { name: 'Contact', href: '#contact' },
-                  { name: 'Student Portal', href: '/dashboard' }
+                  // { name: 'Student Portal', href: '/dashboard' }
                 ].map((link, index) => (
                   <motion.div
                     key={link.name}
@@ -1025,7 +1341,7 @@ export default function Home() {
                   whileHover={{ scale: 1.05 }}
                 >
                   <FaPhone className="text-green-500" />
-                  <span className="text-sm font-medium">+1 (555) 123-MUSIC</span>
+                  <span className="text-sm font-medium">+91 9712926885</span>
                 </motion.div>
                 <motion.div 
                   className="flex items-center gap-3 text-gray-600 hover:text-gray-800 transition-colors"
@@ -1039,7 +1355,7 @@ export default function Home() {
                   whileHover={{ scale: 1.05 }}
                 >
                   <FaMapMarkerAlt className="text-red-500" />
-                  <span className="text-sm font-medium">Music City, Harmony Street</span>
+                  <span className="text-sm font-medium">Sagar Plot no.17 Parashar hsg soc Nr down town Langstone, Kharadi, Pune, Maharashtra 411014</span>
                 </motion.div>
               </div>
 
@@ -1052,11 +1368,11 @@ export default function Home() {
                 </h4>
                 <div className="flex gap-3">
                   {[
-                    { icon: FaFacebook, color: 'text-blue-500', href: '#' },
-                    { icon: FaTwitter, color: 'text-sky-400', href: '#' },
-                    { icon: FaInstagram, color: 'text-pink-500', href: '#' },
-                    { icon: FaYoutube, color: 'text-red-500', href: '#' },
-                    { icon: FaLinkedin, color: 'text-blue-600', href: '#' }
+                    { icon: FaFacebook, color: 'text-blue-500', href: 'https://www.facebook.com/share/1GhBhhajRR/' },
+                    // { icon: FaTwitter, color: 'text-sky-400', href: '#' },
+                    { icon: FaInstagram, color: 'text-pink-500', href: 'https://www.instagram.com/dhavvalmulay?igsh=bDBxMjN3a2w1djl6' },
+                    { icon: FaYoutube, color: 'text-red-500', href: 'https://youtube.com/@ddhavalmulay?si=0MmXb4ZlVs-4XfLq' },
+                    // { icon: FaLinkedin, color: 'text-blue-600', href: '#' }
                   ].map((social, index) => (
                     <motion.a
                       key={index}
@@ -1085,16 +1401,16 @@ export default function Home() {
             <div className="flex flex-col md:flex-row justify-between items-center gap-4">
               <p className="text-gray-700 flex items-center gap-2 font-oswald font-semibold">
                 © {new Date().getFullYear()}{' '}
-                <span className="bg-gradient-to-r from-red-500 to-pink-600 bg-clip-text text-transparent font-black">
+                <span className="bg-gradient-to-b from-yellow-500 via-orange-600 to-red-600 bg-clip-text text-transparent font-black">
                   Muziik Katta
                 </span>
                 . All rights reserved. Made with <FaHeart className="text-red-500 animate-pulse" /> for{' '}
                 <span className="text-purple-600 font-bold">music lovers</span>.
               </p>
               <div className="flex gap-6 text-sm text-gray-600">
-                <Link href="/privacy" className="hover:text-purple-600 transition-colors font-oswald font-semibold hover:bg-purple-50 px-2 py-1 rounded">Privacy Policy</Link>
+                <Link href="/privacy-policy" className="hover:text-purple-600 transition-colors font-oswald font-semibold hover:bg-purple-50 px-2 py-1 rounded">Privacy Policy</Link>
                 <Link href="/terms" className="hover:text-blue-600 transition-colors font-oswald font-semibold hover:bg-blue-50 px-2 py-1 rounded">Terms of Service</Link>
-                <Link href="/support" className="hover:text-green-600 transition-colors font-oswald font-semibold hover:bg-green-50 px-2 py-1 rounded">Support</Link>
+                {/* <Link href="/support" className="hover:text-green-600 transition-colors font-oswald font-semibold hover:bg-green-50 px-2 py-1 rounded">Support</Link> */}
               </div>
             </div>
           </motion.div>

@@ -10,17 +10,19 @@ export default function Accordion({
   return (
     <div className="space-y-3">
       {items.map((it, idx) => (
-        <div key={idx} className="card overflow-hidden">
+        <div key={idx} className="overflow-hidden rounded-2xl border border-gray-100 bg-white shadow-sm">
           <button
-            className="w-full text-left px-5 py-4 flex items-center justify-between"
+            className="w-full text-left px-5 py-4 flex items-center justify-between hover:bg-gray-50 transition-colors"
             onClick={() => setOpenIndex(openIndex === idx ? null : idx)}
           >
-            <span className="font-semibold">{it.title}</span>
-            <span className="text-white/50">{openIndex === idx ? '−' : '+'}</span>
+            <span className="font-black text-gray-900">
+              {(it.title && it.title.trim().length > 0) ? it.title : `Lesson ${idx + 1}`}
+            </span>
+            <span className="text-gray-500 font-black">{openIndex === idx ? '−' : '+'}</span>
           </button>
           {openIndex === idx && (
-            <div className="px-5 pb-5 text-white/80">
-              <p>{it.content}</p>
+            <div className="px-5 pb-5 text-gray-700">
+              <p className="leading-relaxed">{it.content}</p>
             </div>
           )}
         </div>

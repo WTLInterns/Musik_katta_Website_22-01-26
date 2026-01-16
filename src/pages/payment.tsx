@@ -19,6 +19,27 @@ export default function PaymentPage() {
   const [isProcessing, setIsProcessing] = useState(false)
   const [isRazorpayReady, setIsRazorpayReady] = useState(false)
   const [hasAutoOpened, setHasAutoOpened] = useState(false)
+  const [amountInRupees, setAmountInRupees] = useState<number | null>(null)
+
+  useEffect(() => {
+    if (!course || typeof course !== 'string') return
+
+    const fetchPrice = async () => {
+      try {
+        const res = await fetch(`http://localhost:8085/course/get-course/${course}`)
+        if (!res.ok) return
+        const data = (await res.json()) as { price?: string | number }
+        const raw = typeof data.price === 'number' ? data.price : Number(data.price)
+        if (Number.isFinite(raw) && raw > 0) {
+          setAmountInRupees(raw)
+        }
+      } catch {
+        // ignore
+      }
+    }
+
+    void fetchPrice()
+  }, [course])
 
   // Load Razorpay checkout script once on mount
   useEffect(() => {
@@ -47,11 +68,13 @@ export default function PaymentPage() {
       return
     }
 
+    if (!amountInRupees || !Number.isFinite(amountInRupees) || amountInRupees <= 0) {
+      return
+    }
+
     setIsProcessing(true)
 
-    // Amount here is demo-only; real apps should calculate from backend
-    const amountInRupees = 499; // example price
-    const amountInPaise = amountInRupees * 100
+    const amountInPaise = Math.round(amountInRupees * 100)
 
     const options = {
       key: RAZORPAY_KEY_ID,
@@ -67,8 +90,7 @@ export default function PaymentPage() {
           // ignore local purchase storage errors
         }
 
-        // After successful payment, send user to dedicated course videos page
-        router.push(`/my-course/${course}`)
+        router.push('/my-courses')
       },
       prefill: {
         name: '',
@@ -100,12 +122,13 @@ export default function PaymentPage() {
       isRazorpayReady &&
       !isProcessing &&
       course &&
-      typeof course === 'string'
+      typeof course === 'string' &&
+      amountInRupees != null
     ) {
       setHasAutoOpened(true)
       handlePayWithRazorpay()
     }
-  }, [hasAutoOpened, isRazorpayReady, isProcessing, course])
+  }, [hasAutoOpened, isRazorpayReady, isProcessing, course, amountInRupees])
 
   return (
     <div className="min-h-screen flex items-center justify-center bg-gray-900 px-4 font-oswald">

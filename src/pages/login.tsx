@@ -139,7 +139,7 @@ export default function Login() {
               
               {/* Subtitle */}
               <p className="text-lg text-blue-100 mb-6 leading-relaxed">
-                Access your courses, track progress, and join live classes.
+                Access your courses, track progress, and join OffLine Classes.
               </p>
 
               {/* Features Grid */}
@@ -187,7 +187,7 @@ export default function Login() {
                   href="/live-classes"
                   className="px-4 py-2 bg-white text-blue-600 rounded-lg hover:bg-blue-50 transition-all duration-200 font-semibold text-center text-sm"
                 >
-                  Join Live Classes
+                  Join OffLine Classes
                 </Link>
               </div>
             </div>
