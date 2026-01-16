@@ -696,9 +696,11 @@ export default function Home() {
             <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
               {[
                 { id: 1, src: '/images/acheivement/studentvideo1.mp4', title: 'Guitar Performance' },
-                { id: 2, src: '/images/acheivement/studentvideo2.mp4', title: 'Vocal Performance' },
-                { id: 3, src: '/images/acheivement/studentvideo3.mp4', title: 'Keyboard Performance' },
-                { id: 4, src: '/images/acheivement/studentvideo4.mp4', title: 'Ensemble Performance' }
+                { id: 2, src: '/images/acheivement/studentvideo2.mp4', title: 'Guitar Performance' },
+                { id: 3, src: '/images/acheivement/studentvideo3.mp4', title: 'Guitar Performance' },
+                { id: 4, src: '/images/acheivement/studentvideo4.mp4', title: 'Keyboard Performance' },
+                                { id: 5, src: '/images/acheivement/studentvideo5.mp4', title: 'Guitar Performance' }
+
               ].map((video, index) => (
                 <StudentVideoPlayer 
                   key={video.id}
@@ -1232,8 +1234,8 @@ export default function Home() {
                 >
                   <FaGraduationCap className="text-green-500" />
                   <div>
-                    <div className="font-bold text-lg text-gray-800">25+</div>
-                    <div className="text-gray-600 text-sm">Available Instruments</div>
+                    <div className="font-bold text-lg text-gray-800">15+</div>
+                    <div className="text-gray-600 text-sm">Years Of Experience</div>
                   </div>
                 </motion.div>
                 <motion.div 
@@ -1302,12 +1304,11 @@ export default function Home() {
               </h3>
               <div className="space-y-2">
                 {[
-                  { name: 'Guitar Mastery', rating: 4.9 },
-                  { name: 'Piano Fundamentals', rating: 4.8 },
+                  { name: 'Guitar Fundamentals', rating: 4.9 },
+                  { name: 'Keyboard Techniques', rating: 4.8 },
                   { name: 'Vocal Training', rating: 4.9 },
-                  { name: 'Music Production', rating: 4.7 },
-                  { name: 'Song Writing', rating: 4.8 },
-                  { name: 'Music Theory', rating: 4.6 }
+                  { name: 'Music Theory', rating: 4.7 },
+                  { name: 'Ukulele Training', rating: 4.6 }
                 ].map((course, index) => (
                   <motion.div
                     key={course.name}
@@ -1351,7 +1352,7 @@ export default function Home() {
                   whileHover={{ scale: 1.05 }}
                 >
                   <FaEnvelope className="text-blue-500" />
-                  <span className="text-sm font-medium">hello@Muziik Katta.com</span>
+                  <span className="text-sm font-medium">dhavalmulay@gmail.com</span>
                 </motion.div>
                 <motion.div 
                   className="flex items-center gap-3 text-gray-600 hover:text-gray-800 transition-colors"
@@ -1413,6 +1414,9 @@ export default function Home() {
               <div className="flex gap-6 text-sm text-gray-600">
                 <Link href="/privacy-policy" className="hover:text-purple-600 transition-colors font-oswald font-semibold hover:bg-purple-50 px-2 py-1 rounded">Privacy Policy</Link>
                 <Link href="/terms" className="hover:text-blue-600 transition-colors font-oswald font-semibold hover:bg-blue-50 px-2 py-1 rounded">Terms of Service</Link>
+                <Link href="/refund-policy" className="hover:text-blue-600 transition-colors font-oswald font-semibold hover:bg-blue-50 px-2 py-1 rounded">Refund Policy</Link>
+                <Link href="/disclaimer" className="hover:text-blue-600 transition-colors font-oswald font-semibold hover:bg-blue-50 px-2 py-1 rounded">Disclaimer</Link>
+
                 {/* <Link href="/support" className="hover:text-green-600 transition-colors font-oswald font-semibold hover:bg-green-50 px-2 py-1 rounded">Support</Link> */}
               </div>
             </div>

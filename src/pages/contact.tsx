@@ -227,9 +227,9 @@ export default function Contact() {
                     icon: FaEnvelope,
                     title: "Email Us",
                     description: "Detailed inquiries",
-                    detail: "hello@Muziik Katta.com",
+                    detail: "dhavalmulay@gmail.com",
                     color: "from-blue-500 to-cyan-600",
-                    link: "mailto:hello@Muziik Katta.com"
+                    link: "mailto:dhavalmulay@gmail.com"
                   },
                   {
                     icon: FaPhone,

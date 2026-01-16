@@ -41,6 +41,8 @@ export default function CourseDetail() {
   const [error, setError] = useState<string | null>(null)
   const [syllabusItems, setSyllabusItems] = useState<{ title: string; content: string; videoUrl?: string }[]>([])
   const [openPreviewIndex, setOpenPreviewIndex] = useState<number | null>(null)
+  const [totalVideoSeconds, setTotalVideoSeconds] = useState<number | null>(null)
+  const [isDurationCalculating, setIsDurationCalculating] = useState(false)
 
   // Fetch course data from backend
   useEffect(() => {
@@ -93,6 +95,73 @@ export default function CourseDetail() {
 
     fetchVideos()
   }, [id])
+
+  useEffect(() => {
+    const urls = syllabusItems
+      .map(v => v.videoUrl)
+      .filter((u): u is string => typeof u === 'string' && u.trim().length > 0)
+
+    if (!urls.length) {
+      setTotalVideoSeconds(null)
+      setIsDurationCalculating(false)
+      return
+    }
+
+    let cancelled = false
+    setTotalVideoSeconds(null)
+    setIsDurationCalculating(true)
+
+    const loadDuration = (url: string) => {
+      return new Promise<number>((resolve) => {
+        try {
+          const video = document.createElement('video')
+          video.preload = 'metadata'
+          video.src = url
+
+          const cleanup = () => {
+            video.removeAttribute('src')
+            video.load()
+          }
+
+          video.onloadedmetadata = () => {
+            const d = Number.isFinite(video.duration) ? video.duration : 0
+            cleanup()
+            resolve(d)
+          }
+
+          video.onerror = () => {
+            cleanup()
+            resolve(0)
+          }
+        } catch {
+          resolve(0)
+        }
+      })
+    }
+
+    const calc = async () => {
+      const durations = await Promise.all(urls.map(loadDuration))
+      const sum = durations.reduce((a, b) => a + (Number.isFinite(b) ? b : 0), 0)
+      if (cancelled) return
+      const totalSeconds = Math.floor(sum)
+      setTotalVideoSeconds(totalSeconds > 0 ? totalSeconds : null)
+      setIsDurationCalculating(false)
+    }
+
+    calc()
+
+    return () => {
+      cancelled = true
+    }
+  }, [syllabusItems])
+
+  const formatDuration = (seconds: number) => {
+    const s = Math.max(0, Math.floor(seconds))
+    const h = Math.floor(s / 3600)
+    const m = Math.floor((s % 3600) / 60)
+    if (h > 0) return `${h}h ${m}m`
+    return `${m}m`
+  }
 
   if (loading) {
     return (
@@ -168,7 +237,7 @@ export default function CourseDetail() {
     'Certificate of completion',
     'Personalized feedback',
     'Community access',
-    'Downloadable resources',
+   
     'Mobile and TV access'
   ]
 
@@ -180,6 +249,20 @@ export default function CourseDetail() {
     'Build confidence in performance',
     'Understand musical notation',
     'Improvise and create your own music'
+  ]
+
+  const aboutCoursePoints = [
+    'Lifetime access to videos',
+    'Get Certified',
+    'Play along video lessons',
+    'Designed for absolute beginners with no prior music knowledge',
+    'Introduction to parts of the guitar and proper handling.',
+    'Correct posture, hand position, and finger exercises',
+    'Understanding strings, frets, and basic music terms',
+    'Learning basic open chords (major & minor)',
+    'Simple strumming patterns and rhythm practice',
+    'Basic chord transitions and timing',
+    'Playing songs with chords and strumming pattern'
   ]
 
   const handleBuyNow = () => {
@@ -248,7 +331,7 @@ export default function CourseDetail() {
                     </span>
                   ))}
                   {hasDiscount && (
-                    <span className="px-3 py-1 rounded-full text-xs font-bold bg-emerald-500/80 text-white border border-emerald-400/30">
+                    <span className="px-3 py-1 rounded-full bg-emerald-500/80 text-white border border-emerald-400/30">
                       {discountPercentage}% OFF
                     </span>
                   )}
@@ -259,7 +342,13 @@ export default function CourseDetail() {
                 <div className="mt-2 flex flex-wrap items-center gap-4 text-white/80 text-sm">
                   <div className="flex items-center gap-2">
                     <FaClock className="w-4 h-4" />
-                    <span>{course.courseDuration || '8 weeks'}</span>
+                    <span>
+                      {isDurationCalculating
+                        ? 'Calculating…'
+                        : (typeof totalVideoSeconds === 'number'
+                          ? formatDuration(totalVideoSeconds)
+                          : (course.courseDuration || '—'))}
+                    </span>
                   </div>
                   <div className="flex items-center gap-2">
                     <FaStar className="w-4 h-4 text-yellow-400" />
@@ -319,6 +408,18 @@ export default function CourseDetail() {
                       </ul>
                     </div>
                   </div>
+                </div>
+
+                <div className="rounded-2xl border border-gray-100 bg-white p-5">
+                  <h3 className="text-lg md:text-xl font-black text-gray-900">About the course</h3>
+                  <ul className="mt-4 space-y-2 text-sm text-gray-700">
+                    {aboutCoursePoints.map((item, index) => (
+                      <li key={index} className="flex items-start gap-2">
+                        <FaCheck className="w-4 h-4 text-emerald-600 mt-0.5 flex-shrink-0" />
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
                 </div>
 
                 <div className="rounded-2xl border border-gray-100 bg-white p-5">
@@ -459,7 +560,13 @@ export default function CourseDetail() {
                         </div>
                         <div className="rounded-xl bg-gray-50 border border-gray-100 p-3">
                           <div className="text-gray-500">Duration</div>
-                          <div className="font-black text-gray-900">{course.courseDuration || '8 weeks'}</div>
+                          <div className="font-black text-gray-900">
+                            {isDurationCalculating
+                              ? 'Calculating…'
+                              : (typeof totalVideoSeconds === 'number'
+                                ? formatDuration(totalVideoSeconds)
+                                : (course.courseDuration || '—'))}
+                          </div>
                         </div>
                         <div className="rounded-xl bg-gray-50 border border-gray-100 p-3">
                           <div className="text-gray-500">Certificate</div>
@@ -479,7 +586,7 @@ export default function CourseDetail() {
                         <ul className="mt-3 space-y-2 text-sm text-gray-700">
                           {[
                             'On-demand video lessons',
-                            'Downloadable practice materials',
+                      
                             'Certificate of completion',
                             'Full lifetime access',
                           ].map((item, index) => (

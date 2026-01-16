@@ -12,6 +12,7 @@ export default function About() {
   const [isVideoVisible, setIsVideoVisible] = useState(false)
   const [isDemoModalOpen, setIsDemoModalOpen] = useState(false)
   const [isBookDemoModalOpen, setIsBookDemoModalOpen] = useState(false)
+  const [inquiryType, setInquiryType] = useState<'demo' | 'offline'>('demo')
   const [bookDemoFullName, setBookDemoFullName] = useState('')
   const [bookDemoMobile, setBookDemoMobile] = useState('')
   const [bookDemoInstrument, setBookDemoInstrument] = useState('')
@@ -92,7 +93,7 @@ export default function About() {
   }, [])
 
   const handleStartJourney = () => {
-    router.push('/register');
+    router.push('/courses');
   }
 
   const handlePlayVideo = () => {
@@ -105,6 +106,13 @@ export default function About() {
 
   const handleBookDemo = () => {
     setBookDemoError(null);
+    setInquiryType('demo');
+    setIsBookDemoModalOpen(true);
+  }
+
+  const handleOfflineClasses = () => {
+    setBookDemoError(null);
+    setInquiryType('offline');
     setIsBookDemoModalOpen(true);
   }
 
@@ -132,8 +140,9 @@ export default function About() {
       return;
     }
 
-    const phone = '919527243062';
-    const message = `Book Demo Class%0AFull Name: ${encodeURIComponent(fullName)}%0AMobile: ${encodeURIComponent(digitsOnly)}%0AInstrument: ${encodeURIComponent(instrument)}`;
+    const phone = inquiryType === 'offline' ? '919712926885' : '919527243062';
+    const heading = inquiryType === 'offline' ? 'Offline Classes' : 'Book Demo Class';
+    const message = `${encodeURIComponent(heading)}%0AFull Name: ${encodeURIComponent(fullName)}%0AMobile: ${encodeURIComponent(digitsOnly)}%0AInstrument: ${encodeURIComponent(instrument)}`;
     const url = `https://wa.me/${phone}?text=${message}`;
 
     window.open(url, '_blank', 'noopener,noreferrer');
@@ -468,7 +477,15 @@ export default function About() {
 
               <div className="p-6 sm:p-8 font-oswald">
                 <h3 className="text-2xl sm:text-3xl font-bold text-gray-900">
-                  Book <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-purple-600">Demo Class</span>
+                  {inquiryType === 'offline' ? (
+                    <>
+                      Offline <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-purple-600">Classes</span>
+                    </>
+                  ) : (
+                    <>
+                      Book <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-purple-600">Demo Class</span>
+                    </>
+                  )}
                 </h3>
                 <p className="text-gray-600 mt-2">
                   Fill the details below and we’ll open WhatsApp with your request.
@@ -592,12 +609,15 @@ export default function About() {
               </div>
 
               {/* Modal Actions */}
-              <div className="mt-6 flex flex-col sm:flex-row gap-4 justify-center">
+              <div className="mt-5 mb-3 flex flex-col sm:flex-row gap-4 justify-center">
                 <motion.button
                   whileHover={{ scale: 1.05 }}
                   whileTap={{ scale: 0.95 }}
                   className="bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 text-white px-6 py-3 rounded-xl font-semibold transition-all duration-300 flex items-center gap-2 shadow-lg"
-                  onClick={() => setIsDemoModalOpen(false)}
+                  onClick={() => {
+                    setIsDemoModalOpen(false)
+                    router.push('/courses')
+                  }}
                 >
                   <FaPlay className="w-4 h-4" />
                   Start Learning Journey
@@ -606,10 +626,13 @@ export default function About() {
                   whileHover={{ scale: 1.05 }}
                   whileTap={{ scale: 0.95 }}
                   className="border-2 border-gray-300 hover:border-blue-600 text-gray-700 hover:text-blue-600 px-6 py-3 rounded-xl font-semibold transition-all duration-300 flex items-center gap-2"
-                  onClick={() => router.push('/register')}
+                  onClick={() => {
+                    setIsDemoModalOpen(false)
+                    handleOfflineClasses()
+                  }}
                 >
                   <FaUsers className="w-4 h-4" />
-                  Join Classes
+                  Offline Classes
                 </motion.button>
               </div>
             </motion.div>
