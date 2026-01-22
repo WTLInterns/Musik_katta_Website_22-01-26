@@ -41,7 +41,7 @@ export default function Register() {
   const handleGoogleLogin = () => {
     setIsGoogleLoading(true);
     // Redirect to backend Google OAuth endpoint
-    window.location.href = 'http://localhost:8085/auth/google';
+    window.location.href = 'https://api.ddhavalmulay.com/auth/google';
   };
 
   const handleSubmit = async (e: FormEvent) => {
@@ -66,7 +66,7 @@ export default function Register() {
 
     try {
       setIsLoading(true);
-      const response = await fetch("http://localhost:8085/register", {
+      const response = await fetch("https://api.ddhavalmulay.com/register", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({

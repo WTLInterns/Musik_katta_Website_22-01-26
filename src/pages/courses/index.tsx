@@ -26,7 +26,7 @@ export default function CoursesPage() {
   useEffect(() => {
     const fetchCourses = async () => {
       try {
-        const response = await fetch('http://localhost:8085/course/all-courses')
+        const response = await fetch('https://api.ddhavalmulay.com/course/all-courses')
         if (!response.ok) {
           throw new Error('Failed to fetch courses')
         }

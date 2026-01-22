@@ -56,7 +56,7 @@ export default function Login() {
 
   const handleGoogleLogin = () => {
     if (typeof window !== "undefined") {
-      window.location.href = "http://localhost:8085/auth/google";
+      window.location.href = "https://api.ddhavalmulay.com/auth/google";
     }
   };
 
@@ -65,7 +65,7 @@ export default function Login() {
     setError("");
 
     try {
-      const response = await fetch("http://localhost:8085/login", {
+      const response = await fetch("https://api.ddhavalmulay.com/login", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",

@@ -51,7 +51,7 @@ export default function CourseDetail() {
     const fetchCourse = async () => {
       try {
         setLoading(true)
-        const response = await fetch(`http://localhost:8085/course/get-course/${id}`)
+        const response = await fetch(`https://api.ddhavalmulay.com/course/get-course/${id}`)
         if (!response.ok) {
           throw new Error('Failed to fetch course details')
         }
@@ -74,7 +74,7 @@ export default function CourseDetail() {
 
     const fetchVideos = async () => {
       try {
-        const response = await fetch(`http://localhost:8085/api/videos/by-course/${id}`)
+        const response = await fetch(`https://api.ddhavalmulay.com/api/videos/by-course/${id}`)
         if (!response.ok) {
           return
         }
@@ -243,12 +243,13 @@ export default function CourseDetail() {
 
   // What you'll learn
   const learningPoints = [
-    'Master fundamental techniques and theory',
-    'Play popular songs and melodies',
-    'Develop proper practice habits',
-    'Build confidence in performance',
-    'Understand musical notation',
-    'Improvise and create your own music'
+    'Understanding Guitar Parts , strings and frets',
+    'Learning left and right hand exercises',
+    'Learning chords and strumming patterns',
+    'Learning cool songs',
+    'Understanding how to sing with guitar',
+    'Beginner friendly techniques',
+    'How to plan your practice routine'
   ]
 
   const aboutCoursePoints = [

@@ -26,7 +26,7 @@ export default function PaymentPage() {
 
     const fetchPrice = async () => {
       try {
-        const res = await fetch(`http://localhost:8085/course/get-course/${course}`)
+        const res = await fetch(`https://api.ddhavalmulay.com/course/get-course/${course}`)
         if (!res.ok) return
         const data = (await res.json()) as { price?: string | number }
         const raw = typeof data.price === 'number' ? data.price : Number(data.price)

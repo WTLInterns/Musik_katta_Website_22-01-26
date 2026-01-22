@@ -46,7 +46,7 @@ export default function Navbar() {
                 return
               }
 
-              const response = await fetch(`http://localhost:8085/api/users/by-email?email=${encodeURIComponent(userData.email)}`)
+              const response = await fetch(`https://api.ddhavalmulay.com/api/users/by-email?email=${encodeURIComponent(userData.email)}`)
 
               if (!response.ok) {
                 handleLogout()

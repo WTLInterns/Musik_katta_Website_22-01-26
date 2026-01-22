@@ -1,12 +1,13 @@
 import Link from 'next/link'
 import { useEffect, useState, useRef, useContext, createContext } from 'react'
-import { motion, AnimatePresence } from 'framer-motion'
+import { motion, AnimatePresence, useMotionValue, useSpring, useTransform } from 'framer-motion'
 
 import About from './about'
 import CoursesPage from './courses'
 import LiveClasses from './live-classes'
 import Contact from './contact'
 import Image from 'next/image'
+
 import { FaMusic, FaPhone, FaEnvelope, FaMapMarkerAlt, FaFacebook, FaTwitter, FaInstagram, FaYoutube, FaLinkedin, FaClock, FaGraduationCap, FaUsers, FaAward, FaHeart, FaStar, FaWhatsapp, FaPlay } from 'react-icons/fa'
 
 // Video context for managing sequential playback
@@ -167,6 +168,18 @@ export default function Home() {
   const [selectedImageIndex, setSelectedImageIndex] = useState<number | null>(null);
   const [currentPlayingIndex, setCurrentPlayingIndex] = useState<number | null>(null);
   
+  const [isHeroHover, setIsHeroHover] = useState(false)
+  const mouseX = useMotionValue(0)
+  const mouseY = useMotionValue(0)
+  const mouseXSpring = useSpring(mouseX, { stiffness: 120, damping: 20 })
+  const mouseYSpring = useSpring(mouseY, { stiffness: 120, damping: 20 })
+  const bgX = useTransform(mouseXSpring, [-0.5, 0.5], ['-2%', '2%'])
+  const bgY = useTransform(mouseYSpring, [-0.5, 0.5], ['-2%', '2%'])
+  const glowX = useTransform(mouseXSpring, [-0.5, 0.5], ['35%', '65%'])
+  const glowY = useTransform(mouseYSpring, [-0.5, 0.5], ['25%', '55%'])
+  const textX = useTransform(mouseXSpring, [-0.5, 0.5], ['-10px', '10px'])
+  const textY = useTransform(mouseYSpring, [-0.5, 0.5], ['-8px', '8px'])
+  
   const achievementImages = [
     { name: 'Parth', image: '/images/acheivement/images1.jpeg' },
     { name: 'Aroosh', image: '/images/acheivement/images2.jpeg' },
@@ -287,9 +300,6 @@ export default function Home() {
 
   ]
 
-  // const [testimonialIndex, setTestimonialIndex] = useState(0)
-  // const [testimonialDirection, setTestimonialDirection] = useState<1 | -1>(1)
-
   const [testimonialIndex, setTestimonialIndex] = useState(0)
   const [testimonialDirection, setTestimonialDirection] = useState<1 | -1>(1)
 
@@ -306,18 +316,53 @@ export default function Home() {
   return (
     <div className="w-full">
       {/* Home Section - Full Width */}
-      <section id="home" className="anchor-section relative overflow-hidden w-full min-h-[90vh]">
+      <section
+        id="home"
+        className="anchor-section relative overflow-hidden w-full min-h-[90vh]"
+        onMouseEnter={() => setIsHeroHover(true)}
+        onMouseMove={(e) => {
+          const rect = (e.currentTarget as HTMLElement).getBoundingClientRect()
+          const px = (e.clientX - rect.left) / rect.width - 0.5
+          const py = (e.clientY - rect.top) / rect.height - 0.5
+          mouseX.set(px)
+          mouseY.set(py)
+        }}
+        onMouseLeave={() => {
+          setIsHeroHover(false)
+          mouseX.set(0)
+          mouseY.set(0)
+        }}
+      >
         {/* Background Image with Next.js Image component */}
-        <div className="absolute inset-0 w-full h-[90vh]">
-          <Image 
-            src="/images/music2.jpg" 
+        <motion.div className="absolute inset-0 w-full h-[90vh]" style={{ x: bgX, y: bgY }}>
+          <Image
+            src="/images/music2.jpg"
             alt="Music Background"
             fill
             className="object-cover w-full"
             priority
           />
           <div className="absolute inset-0 hero-overlay" />
-        </div>
+        </motion.div>
+
+        <motion.div
+          className="absolute inset-0 pointer-events-none"
+          style={{
+            ['--x' as any]: glowX,
+            ['--y' as any]: glowY,
+            background:
+              'radial-gradient(520px circle at var(--x) var(--y), rgba(255,255,255,0.16), rgba(0,0,0,0) 62%)',
+          } as any}
+          animate={{ opacity: isHeroHover ? 1 : 0 }}
+          transition={{ duration: 0.25 }}
+        />
+
+        <motion.div
+          className="absolute pointer-events-none w-2.5 h-2.5 rounded-full bg-white/80 shadow-[0_0_0_6px_rgba(255,255,255,0.12),0_0_22px_rgba(255,255,255,0.28)] -translate-x-1/2 -translate-y-1/2"
+          style={{ left: glowX, top: glowY } as any}
+          animate={{ opacity: isHeroHover ? 1 : 0, scale: isHeroHover ? 1 : 0.7 }}
+          transition={{ duration: 0.18 }}
+        />
         
         {/* Animated Music Icon - Top Left */}
         <motion.div
@@ -367,7 +412,7 @@ export default function Home() {
         
         {/* Content Container - Aligned to Left */}
         <div className="relative w-full h-full flex items-center pt-20">
-          <div className="px-8 md:px-16 lg:px-24 py-16 md:py-24 text-left max-w-2xl">
+          <motion.div className="px-8 md:px-16 lg:px-24 py-16 md:py-24 text-left max-w-2xl" style={{ x: textX, y: textY }}>
             <motion.h1
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
@@ -426,7 +471,7 @@ export default function Home() {
                 />
               ))}
             </motion.div>
-          </div>
+          </motion.div>
         </div>
       </section>
 
@@ -1299,8 +1344,7 @@ export default function Home() {
             >
               <h3 className="text-xl font-oswald font-black mb-4 tracking-wide">
                 <span className="bg-gradient-to-r from-purple-600 to-pink-600 bg-clip-text text-transparent uppercase">
-                  Popular Courses
-                </span>
+                  Highlights                </span>
               </h3>
               <div className="space-y-2">
                 {[
@@ -1413,7 +1457,7 @@ export default function Home() {
               </p>
               <div className="flex gap-6 text-sm text-gray-600">
                 <Link href="/privacy-policy" className="hover:text-purple-600 transition-colors font-oswald font-semibold hover:bg-purple-50 px-2 py-1 rounded">Privacy Policy</Link>
-                <Link href="/terms" className="hover:text-blue-600 transition-colors font-oswald font-semibold hover:bg-blue-50 px-2 py-1 rounded">Terms of Service</Link>
+                <Link href="/terms" className="hover:text-blue-600 transition-colors font-oswald font-semibold hover:bg-blue-50 px-2 py-1 rounded">Terms & Conditions</Link>
                 <Link href="/refund-policy" className="hover:text-blue-600 transition-colors font-oswald font-semibold hover:bg-blue-50 px-2 py-1 rounded">Refund Policy</Link>
                 <Link href="/disclaimer" className="hover:text-blue-600 transition-colors font-oswald font-semibold hover:bg-blue-50 px-2 py-1 rounded">Disclaimer</Link>
 

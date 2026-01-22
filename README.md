@@ -3,7 +3,7 @@
 A modern, music-themed Next.js (Pages Router, TypeScript) site styled with TailwindCSS.
 
 ## Scripts
-- dev: start dev server at http://localhost:3000
+- dev: start dev server at https://ddhavalmulay.com
 - build: production build
 - start: run production server
 

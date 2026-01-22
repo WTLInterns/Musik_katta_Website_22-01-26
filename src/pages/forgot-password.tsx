@@ -24,7 +24,7 @@ export default function ForgotPassword() {
 
     try {
       setIsLoading(true);
-      const response = await fetch("http://localhost:8085/auth/forgot-password", {
+      const response = await fetch("https://api.ddhavalmulay.com/auth/forgot-password", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ email }),
